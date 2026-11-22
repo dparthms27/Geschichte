@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geschichte-Check: Menschenrechte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF5F4;--surface:#FFFFFF;--ink:#18302F;--muted:#4F6766;--teal:#1F6F78;--teal-soft:#D5E8E8;--orange:#C9661A;--orange-soft:#FBE3CC;--line:#C5D9D8;--on-teal:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1C1D;--surface:#172A2B;--ink:#E6F0EF;--muted:#A3BAB8;--teal:#5FB7BF;--teal-soft:#1E3F42;--orange:#F0A25A;--orange-soft:#3E2A17;--line:#2C4547;--on-teal:#0F1C1D;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif;font-size:1.15rem;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem}
+header h1{font-family:Caladea,Cambria,Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;margin:.2rem 0 .3rem;color:var(--teal)}
+header p{margin:0 0 1rem;color:var(--muted)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.2rem 1.5rem}
+section[hidden]{display:none}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{font:inherit;font-size:1rem;padding:.6rem 1.1rem;border-radius:10px;border:2px solid var(--teal);cursor:pointer;background:var(--teal);color:var(--on-teal)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.card{font:inherit;text-align:left;padding:.6rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.progress{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:.3rem 0 .4rem}
+.progress span{display:block;height:100%;background:var(--teal);transition:width .3s}
+.namebox{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 1rem}
+.namebox input{font:inherit;padding:.5rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-width:14em}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:.5rem 0;margin-bottom:.8rem}
+.task5{margin-bottom:1rem}
+.task5 h2{font-family:Caladea,Cambria,Georgia,serif;font-size:1.35rem;margin:0 0 .3rem;display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
+.task5 h2 .pt{font-family:Carlito,Calibri,Arial,sans-serif;font-size:1rem;color:var(--muted);white-space:nowrap}
+.task5 h2 .pt.full{color:var(--teal)}.task5 h2 .pt.part{color:var(--orange)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line)}
+.mrow select{font:inherit;padding:.4rem .5rem;border-radius:8px;border:2px solid var(--teal);background:var(--surface);color:var(--ink);max-width:16em}
+.mrow.ok select,.mrow.ok .rfb button.on{border-color:var(--teal);background:var(--teal-soft)}
+.mrow.bad select,.mrow.bad .rfb button.on{border-color:var(--orange);background:var(--orange-soft)}
+.rfb{display:flex;gap:.4rem;flex-wrap:wrap}
+.rfb button{font:inherit;font-size:.95rem;padding:.35rem .7rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer}
+.rfb button.on{background:var(--teal);color:var(--on-teal)}
+.corr{grid-column:1/-1;font-size:.95rem;color:var(--orange);margin:0}
+.ordn{font-family:Caladea,Cambria,Georgia,serif;font-weight:700;font-size:1.5rem;color:var(--orange);min-width:2em;text-align:center}
+.mrow .card.on{border-color:var(--orange);background:var(--orange-soft)}
+.mrow.ok .card{border-color:var(--teal);background:var(--teal-soft)}.mrow.bad .card{border-color:var(--orange)}
+.picks{display:flex;flex-wrap:wrap;gap:.5rem}
+.picks .card.on{border-color:var(--teal);background:var(--teal);color:var(--on-teal)}
+.picks .card.ok{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+.picks .card.bad{border-color:var(--orange);background:var(--orange-soft);color:var(--ink);text-decoration:line-through}
+.picks .card.miss{border-style:dashed;border-color:var(--teal)}
+.hint{color:var(--muted);font-size:.95rem;margin:.2rem 0 .6rem}
+.result{text-align:center;padding:1.4rem 1rem}
+.scorering{width:170px;height:170px;margin:0 auto .6rem;display:block}
+.scorering .bg{fill:none;stroke:var(--line);stroke-width:14}
+.scorering .fg{fill:none;stroke:var(--teal);stroke-width:14;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.4s ease}
+.scorering text{font-family:Caladea,Cambria,Georgia,serif;font-weight:700;fill:var(--ink);text-anchor:middle}
+.grade{font-family:Caladea,Cambria,Georgia,serif;font-size:2.2rem;color:var(--teal);margin:.2rem 0}
+.ptab{margin:1rem auto 0;border-collapse:collapse;min-width:min(100%,420px)}
+.ptab td{border-top:1px solid var(--line);padding:.35rem .6rem;text-align:left}
+.ptab td:last-child{text-align:right;font-weight:700}
+.tips{text-align:left;max-width:560px;margin:1rem auto 0;padding:.8rem 1rem;border-left:5px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0}
+.tips ul{margin:.4rem 0 0;padding-left:1.2rem}
+.tips a{color:var(--teal);font-weight:700}
+.fact{margin:.6rem 0 0;font-size:.95rem;color:var(--muted)}
+@media (max-width:640px){.mrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p>Geschichte, 3. Klasse – Menschenrechte</p>
+  <h1>Geschichte-Check: Menschenrechte</h1>
+  <p>Sieben Aufgaben, 31 Punkte. Du bekommst erst nach der Abgabe dein Ergebnis – also in Ruhe arbeiten und alles noch einmal kontrollieren!</p>
+</header>
+<div class="namebox"><label for="name"><b>Dein Name:</b></label><input id="name" autocomplete="off" placeholder="Vorname"></div>
+<section id="result" hidden></section>
+<div class="sticky"><div class="progress" aria-hidden="true"><span id="bar" style="width:0"></span></div><span id="prog" aria-live="polite"></span></div>
+<div id="tasks"></div>
+<div class="tools" style="justify-content:center;margin-top:1.5rem"><button class="btn" id="submit" style="font-size:1.2rem;padding:.8rem 1.8rem">Check abgeben</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let submitted=false;const T=[];
+function sel(opts,ph="– wählen –"){const s=el("select");s.append(new Option(ph,""));shuffle([...new Set(opts)]).forEach(o=>s.append(new Option(o,o)));s.onchange=progress;return s}
+function addTask(n,title,max,build,grade,fact,tip){const sec=el("section","task5");const h=el("h2");h.append(document.createTextNode(`Aufgabe ${n}: ${title}`));const pt=el("span","pt",`${max} P.`);h.append(pt);sec.append(h);
+  const api=build(sec);T.push({n,title,max,api,grade,pt,sec,fact,tip});$("#tasks").append(sec)}
+
+/* Helfer: Mehrfachauswahl */
+function picks(sec,good,bad,need,hint){sec.append(el("p","hint",hint));const box=el("div","picks");const chosen=new Set();const btns=[];
+  shuffle([...good.map(g=>[g,true]),...bad.map(b=>[b,false])]).forEach(([t,ok])=>{const b=el("button","card",t);b._ok=ok;b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{if(submitted)return;if(chosen.has(b)){chosen.delete(b);b.classList.remove("on");b.setAttribute("aria-pressed","false")}else{if(chosen.size>=need)return;chosen.add(b);b.classList.add("on");b.setAttribute("aria-pressed","true")}progress()};btns.push(b);box.append(b)});
+  sec.append(box);return {chosen,btns,need,done:()=>chosen.size/need}}
+function gradePicks(api){let p=0;api.btns.forEach(b=>{b.classList.remove("on");if(api.chosen.has(b)){if(b._ok){p++;b.classList.add("ok")}else b.classList.add("bad")}});if(p<api.need)api.btns.forEach(b=>{if(b._ok&&!api.chosen.has(b))b.classList.add("miss")});const n=el("p","hint",p<api.need?"Gestrichelt umrandet: weitere richtige Antworten.":"");api.btns[0].parentNode.after(n);return Math.min(p,api.need)}
+/* Helfer: Auswahlliste je Zeile */
+function selRows(sec,rows,opts,hint){if(hint)sec.append(el("p","hint",hint));const R=rows.map(a=>{const r=el("div","mrow");r.append(el("b",null,a[0]));const s=sel(a[2]||opts||rows.map(x=>x[1]));r.append(s);sec.append(r);return {r,s,a}});return {rows:R,done:()=>R.filter(x=>x.s.value).length/R.length}}
+function gradeSel(api){let p=0;api.rows.forEach(({r,s,a})=>{s.disabled=true;if(s.value===a[1]){p++;r.classList.add("ok")}else{r.classList.add("bad");r.append(el("p","corr","Lösung: "+a[1]))}});return p}
+/* Helfer: Zwei Knöpfe je Zeile */
+function twoRows(sec,rows,labs){const R=rows.map(a=>{const r=el("div","mrow");r.append(el("span",null,a[0]));const g=el("div","rfb");let v=null;const bs=labs.map(([t,val])=>{const b=el("button",null,t);b.onclick=()=>{if(submitted)return;v=val;bs.forEach(x=>x.classList.toggle("on",x===b));progress()};g.append(b);return b});r.append(g);sec.append(r);return {r,a,get v(){return v}}});return {rows:R,labs,done:()=>R.filter(x=>x.v!==null).length/R.length}}
+function gradeTwo(api){let p=0;api.rows.forEach(x=>{if(x.v===x.a[1]){p++;x.r.classList.add("ok")}else{x.r.classList.add("bad");const lab=api.labs.find(l=>l[1]===x.a[1])[0];x.r.append(el("p","corr","Lösung: "+lab+(x.a[2]?" – "+x.a[2]:"")))}});return p}
+
+/* A1 */
+addTask(1,"Was sind Menschenrechte?",2,sec=>picks(sec,["Rechte, die jeder Mensch hat, weil er ein Mensch ist.","Sie gelten für alle Menschen auf der Welt."],["Rechte, die man sich durch gute Noten verdienen muss.","Rechte, die nur Erwachsene haben.","Rechte, die man im Geschäft kaufen kann."],2,"Wähle genau zwei richtige Sätze."),gradePicks,
+ "Die Allgemeine Erklärung der Menschenrechte ist das meistübersetzte Dokument der Welt – es gibt sie in über 500 Sprachen.","menschenrechte-uebungen.html");
+
+/* A2 */
+addTask(2,"Die Allgemeine Erklärung der Menschenrechte",3,sec=>selRows(sec,[["In welchem Jahr wurde sie beschlossen?","1948",["1948","1215","1989"]],["Wer hat sie beschlossen?","die UNO",["die UNO","der Papst","der Kaiser"]],["Wie viele Artikel hat sie?","30",["30","3","300"]]]),gradeSel,
+ "Seit 1948 ist der 10. Dezember der Internationale Tag der Menschenrechte.","menschenrechte-uebungen.html#quiz");
+
+/* A3 */
+addTask(3,"Freiheit, Gleichheit oder soziales Recht?",6,sec=>selRows(sec,[["Meinungsfreiheit","Freiheitsrecht"],["Recht auf Bildung","soziales Recht"],["Gleichheit vor dem Gesetz","Gleichheitsrecht"],["Religionsfreiheit","Freiheitsrecht"],["Recht auf ärztliche Versorgung","soziales Recht"],["Schutz vor Diskriminierung","Gleichheitsrecht"]],["Freiheitsrecht","Gleichheitsrecht","soziales Recht"],"Zu welcher Gruppe gehört das Recht?"),gradeSel,
+ "Auch Freiheitsrechte haben Grenzen: Die Meinungsfreiheit erlaubt es nicht, andere zu beleidigen.","menschenrechte-uebungen.html#detektiv");
+
+/* A4 */
+addTask(4,"Menschenrecht oder nur ein Wunsch?",5,sec=>twoRows(sec,[["Jedes Kind darf zur Schule gehen.",true,""],["Jeder bekommt ein neues Handy.",false,""],["Niemand darf gefoltert werden.",true,""],["Jeder hat Anspruch auf Markenkleidung.",false,"Kleidung ja – Marken nein."],["Wer krank ist, bekommt ärztliche Hilfe.",true,""]],[["Menschenrecht",true],["Wunsch",false]]),gradeTwo,
+ "Das Recht auf Bildung wird in Österreich durch die Schulpflicht gesichert: Jedes Kind geht neun Jahre lang zur Schule.","menschenrechte-uebungen.html#verletzt");
+
+/* A5 */
+addTask(5,"Die Merkmale der Menschenrechte",5,sec=>selRows(sec,[["Sie gelten überall auf der Welt.","universell"],["Man kann sie nicht verkaufen oder verlieren.","unveräußerlich"],["Alle Rechte gehören zusammen.","unteilbar"],["Alle Menschen haben dieselben Rechte.","gleich für alle"],["Ich muss auch die Rechte der anderen achten.","Rechte und Pflichten"]],null,"Welches Merkmal passt?"),gradeSel,
+ "Das Wort „universell“ kommt vom lateinischen „universum“ – das bedeutet „das Ganze“.","merkmale-uebungen.html");
+
+/* A6 */
+addTask(6,"Die Magna Carta – richtig oder falsch?",5,sec=>twoRows(sec,[["König Johann musste 1215 die Magna Carta besiegeln.",true,""],["Die Magna Carta schützte von Anfang an alle Menschen gleich.",false,"Sie schützte vor allem Adelige, Kirche und freie Männer."],["Neu war: Auch der König muss sich an Gesetze halten.",true,""],["Die Magna Carta wurde in Österreich geschrieben.",false,"Sie stammt aus England."],["Artikel 39: Kein freier Mann darf ohne Urteil eingesperrt werden.",true,""]],[["richtig",true],["falsch",false]]),gradeTwo,
+ "Von der Magna Carta von 1215 gibt es heute noch vier Originale – zwei in London, eines in Lincoln und eines in Salisbury.","magna-carta-uebungen.html");
+
+/* A7 */
+const A7=[["Magna Carta in England","1215"],["Bill of Rights in England","1689"],["Erklärung der Menschen- und Bürgerrechte in Frankreich","1789"],["Allgemeine Erklärung der Menschenrechte","1948"],["Kinderrechtskonvention","1989"]];
+addTask(7,"Was geschah zuerst?",5,sec=>{sec.append(el("p","hint","Tippe die Dokumente in der richtigen Reihenfolge an – das älteste zuerst. Nochmal tippen nimmt eine Nummer wieder weg."));
+  const order=[];const rows=[];
+  shuffle(A7.map((x,i)=>i)).forEach(i=>{const r=el("div","mrow");const b=el("button","card",A7[i][0]);b.style.width="100%";const badge=el("span","ordn","");r.append(b,badge);sec.append(r);
+    b.onclick=()=>{if(submitted)return;const k=order.indexOf(i);if(k>=0)order.splice(k,1);else order.push(i);rows.forEach(x=>{const n=order.indexOf(x.i);x.badge.textContent=n>=0?(n+1)+".":"";x.b.classList.toggle("on",n>=0)});progress()};
+    rows.push({r,b,badge,i})});
+  return {rows,order,done:()=>order.length/A7.length}},
+ api=>{let p=0;api.rows.forEach(x=>{const pos=api.order.indexOf(x.i);x.b.classList.remove("on");const ok=pos===x.i;if(ok){p++;x.r.classList.add("ok")}else x.r.classList.add("bad");const c=el("p","corr",(ok?"":"Richtig wäre Platz "+(x.i+1)+" – ")+"Jahr: "+A7[x.i][1]);if(ok)c.style.color="var(--teal)";x.r.append(c)});return p},
+ "Zwischen der Magna Carta und der Allgemeinen Erklärung der Menschenrechte liegen über 700 Jahre.","england-uebungen.html#zeit");
+
+/* Fortschritt & Abgabe */
+function progress(){if(submitted)return;const d=T.filter(t=>t.api.done()>=1).length;$("#prog").textContent=`${d} von ${T.length} Aufgaben vollständig bearbeitet`;$("#bar").style.width=(T.reduce((s,t)=>s+Math.min(1,t.api.done()),0)/T.length*100)+"%"}
+const MAX=31;
+const NAMES={"menschenrechte-uebungen.html":"Menschenrechte im Alltag","menschenrechte-uebungen.html#quiz":"Menschenrechte im Alltag – Quiz","menschenrechte-uebungen.html#detektiv":"Menschenrechte im Alltag – Fall-Detektiv","menschenrechte-uebungen.html#verletzt":"Menschenrechte im Alltag – Verletzt oder nicht?","merkmale-uebungen.html":"Die Merkmale der Menschenrechte","magna-carta-uebungen.html":"Die Magna Carta 1215","england-uebungen.html#zeit":"England – Zeitreise der Rechte"};
+function grade(p){return p>=29?["A","Ausgezeichnet!"]:p>=25?["B","Sehr gut gemacht!"]:p>=20?["C","Gut – da geht noch was!"]:p>=16?["D","Bestanden – schau dir die Tipps an."]:["E","Noch nicht geschafft – üb mit den Tipps und versuch es noch einmal."]}
+$("#submit").onclick=()=>{const open=T.filter(t=>t.api.done()<1);
+  if(open.length&&!confirm(`Du hast ${open.length} Aufgabe(n) noch nicht vollständig bearbeitet. Den Check trotzdem abgeben?`))return;
+  submitted=true;let total=0;const tips=new Set();
+  T.forEach(t=>{const p=t.grade(t.api);total+=p;t.p=p;t.pt.textContent=`${p} / ${t.max} P.`;t.pt.className="pt "+(p===t.max?"full":"part");if(p<t.max&&t.tip)tips.add(t.tip);
+    const f=el("p","fact");f.append(el("b",null,"Wusstest du? "),document.createTextNode(t.fact));t.sec.append(f)});
+  document.querySelectorAll("select").forEach(s=>s.disabled=true);$("#submit").remove();
+  const [g,txt]=grade(total);const R=$("#result");R.hidden=false;R.innerHTML="";const box=el("div","result");
+  const nm=$("#name").value.trim();$("#name").disabled=true;
+  const C=2*Math.PI*70;box.insertAdjacentHTML("beforeend",`<svg class="scorering" viewBox="0 0 170 170" aria-hidden="true"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="fg" cx="85" cy="85" r="70" stroke-dasharray="${C}" stroke-dashoffset="${C}"/><text x="85" y="92" font-size="34">${total}/${MAX}</text></svg>`);
+  box.append(el("p","grade",`Note ${g}`),el("p",null,(nm?nm+": ":"")+txt));
+  const tab=el("table","ptab");T.forEach(t=>{const r=el("tr");r.append(el("td",null,`Aufgabe ${t.n}`),el("td",null,`${t.p} / ${t.max}`));tab.append(r)});box.append(tab);
+  box.append(el("p","hint","Notenschlüssel: 0–15 = E · 16–19 = D · 20–24 = C · 25–28 = B · 29–31 = A"));
+  if(tips.size){const tp=el("div","tips");tp.append(el("b",null,"Zum Wiederholen:"));const ul=el("ul");tips.forEach(u=>{const li=el("li");const a=el("a",null,NAMES[u]);a.href=u;a.target="_blank";a.rel="noopener";li.append(a);ul.append(li)});tp.append(ul);box.append(tp)}
+  const tl=el("div","tools");tl.style.justifyContent="center";const again=el("button","btn ghost","Neuer Versuch");again.onclick=()=>location.reload();tl.append(again);box.append(tl);
+  box.append(el("p","hint","Scroll nach unten: Bei jeder Aufgabe siehst du jetzt, was richtig war – und eine spannende Zusatzinfo."));
+  R.append(box);$("#prog").textContent=`Abgegeben: ${total} von ${MAX} Punkten`;$("#bar").style.width=(total/MAX*100)+"%";
+  R.scrollIntoView({behavior:"smooth",block:"start"});requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#fg").style.strokeDashoffset=C*(1-total/MAX)}))};
+progress();
+</script>
+</body>
+</html>
