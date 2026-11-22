@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Merkmale der Menschenrechte – Übungen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#EEF5F4; --surface:#FFFFFF; --ink:#18302F; --muted:#4F6766;
+ --teal:#1F6F78; --teal-soft:#D5E8E8; --orange:#C9661A; --orange-soft:#FBE3CC; --line:#C5D9D8;
+ --on-teal:#FFFFFF; color-scheme: light; box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){
+  --bg:#0F1C1D; --surface:#172A2B; --ink:#E6F0EF; --muted:#A3BAB8;
+  --teal:#5FB7BF; --teal-soft:#1E3F42; --orange:#F0A25A; --orange-soft:#3E2A17; --line:#2C4547;
+  --on-teal:#0F1C1D; color-scheme: dark;
+ }
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif;font-size:1.15rem;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:1.5rem 1rem 3rem}
+header h1{font-family:Caladea,Cambria,Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;margin:.2rem 0 .3rem;color:var(--teal)}
+header p{margin:0;color:var(--muted)}
+.progress{display:flex;align-items:center;gap:.7rem;margin:1rem 0 1.2rem}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--teal-soft);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+.progress small{color:var(--muted);font-size:.95rem;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+nav button{font:inherit;font-size:1rem;padding:.55rem .9rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--teal);color:var(--on-teal)}
+nav button .ok{margin-left:.35rem}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.2rem 1.5rem}
+section[hidden]{display:none}
+h2{font-family:Caladea,Cambria,Georgia,serif;font-size:1.6rem;margin:0 0 .3rem}
+.task{margin:0 0 1rem;color:var(--muted)}
+.status{margin-top:1rem;min-height:1.5em;font-weight:700}
+.status.good{color:var(--teal)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{font:inherit;font-size:1rem;padding:.6rem 1.1rem;border-radius:10px;border:2px solid var(--teal);cursor:pointer;background:var(--teal);color:var(--on-teal)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.card{font:inherit;text-align:left;width:100%;padding:.65rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.card.sel{border-color:var(--orange);background:var(--orange-soft)}
+.card.done{border-color:var(--teal);background:var(--teal-soft);cursor:default}
+.wrong{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.wrong{animation:none;border-color:var(--orange)!important}}
+.pairs{display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem 1rem}
+.col{display:flex;flex-direction:column;gap:.5rem}
+.col h3{margin:0 0 .2rem;font-size:1rem;color:var(--muted);font-weight:400}
+.pool{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.pool .card{width:auto}
+.zones{display:grid;gap:.7rem}
+.zone{border:2px dashed var(--teal);border-radius:12px;padding:.6rem;min-height:140px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:.4rem}
+.zone strong{font-family:Caladea,Cambria,Georgia,serif;font-size:1.25rem;color:var(--teal)}
+.zone .placed{font-size:1rem;background:var(--teal-soft);border-radius:8px;padding:.35rem .5rem}
+.zone.wrong{border-color:var(--orange)}
+ol.order{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem}
+ol.order li{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+ol.order li .num{font-family:Caladea,Cambria,Georgia,serif;font-weight:700;color:var(--teal);min-width:1.4rem;text-align:center}
+ol.order li .txt{flex:1}
+ol.order li.right{border-color:var(--teal);background:var(--teal-soft)}
+ol.order li.off{border-color:var(--orange);background:var(--orange-soft)}
+.mv{font:inherit;width:2.4rem;height:2.4rem;border-radius:8px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer;font-size:1.1rem}
+.mv:disabled{opacity:.35;cursor:default}
+.think{margin-top:1rem;padding:.8rem 1rem;border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0}
+.think b{display:block;color:var(--orange);margin-bottom:.15rem}
+.q{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.q p{margin:0 0 .45rem}
+.q .ans{display:flex;gap:.5rem;flex-wrap:wrap}
+.q .ans button{font:inherit;font-size:1rem;padding:.45rem 1rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer}
+.q .ans button:disabled{cursor:default;opacity:.6}
+.q .ans button.chosen{opacity:1;background:var(--teal);color:var(--on-teal)}
+.q .fb{margin:.4rem 0 0;font-size:1rem}
+.q .fb.good{color:var(--teal)} .q .fb.bad{color:var(--orange)}
+.gaptext{line-height:2.4;font-size:1.15rem}
+.gap{display:inline-block;min-width:7.5rem;padding:0 .5rem;border-bottom:2px solid var(--teal);text-align:center;color:var(--muted)}
+.gap.next{border-bottom-color:var(--orange);background:var(--orange-soft);border-radius:6px 6px 0 0}
+.gap.filled{color:var(--teal);font-weight:700}
+.final{margin-top:1.2rem;padding:1rem 1.2rem;border-radius:14px;background:var(--teal);color:var(--on-teal);font-size:1.15rem}
+.final[hidden]{display:none}
+.final strong{font-family:Caladea,Cambria,Georgia,serif;font-size:1.4rem;display:block}
+@media (max-width:640px){.pairs{grid-template-columns:1fr}.zones{grid-template-columns:1fr!important}.zone{min-height:90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <p>Geschichte &amp; Politische Bildung, 3. Klasse – Menschenrechte</p>
+ <h1>Die Merkmale der Menschenrechte</h1>
+ <p>Fünf Übungen zu Einheit 2. Du kannst sie in beliebiger Reihenfolge machen.</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><small id="prog"></small></div>
+<nav role="tablist" aria-label="Übungen" id="nav"></nav>
+<div id="panels"></div>
+<div class="final" id="final" hidden><strong>Alle Übungen geschafft! 🎉</strong>Super gemacht. Schreib die wichtigsten Begriffe noch einmal in deine Mappe.</div>
+</div>
+
+<script>
+const CFG={"titel": "Die Merkmale der Menschenrechte", "ober": "Geschichte &amp; Politische Bildung, 3. Klasse – Menschenrechte", "unter": "Fünf Übungen zu Einheit 2. Du kannst sie in beliebiger Reihenfolge machen.", "tabs": [{"id": "symbole", "type": "paare", "links": "Symbol", "rechts": "Merkmal", "label": "Symbole", "titel": "Welches Symbol passt?", "task": "Tippe links ein Symbol an und dann rechts das passende Merkmal. Die Symbole helfen dir beim Merken!", "data": [["🌍 Erdkugel", "universell"], ["🚫💰 kein Geld", "unveräußerlich"], ["🧩 Puzzle", "unteilbar"], ["⚖️ Waage", "gleich für alle"], ["🤝 Handschlag", "Rechte und Pflichten"]], "wusstest": "Die Erdkugel passt gut zu „universell“: Das Wort kommt vom lateinischen „universum“ – das bedeutet „das Ganze“ oder „die ganze Welt“."}, {"id": "detektiv", "type": "quiz", "label": "Merkmal-Detektiv", "titel": "Merkmal-Detektiv", "task": "Lies den Satz und tippe auf das Merkmal, das dazu passt.", "data": [["Die Menschenrechte gelten auch am Südpol und auf einem Schiff mitten im Meer.", true, "Menschenrechte gelten überall.", [["universell", true], ["unteilbar", false], ["Rechte und Pflichten", false]]], ["Ein reicher Mann will einem armen Mann sein Wahlrecht abkaufen. Das ist nicht möglich.", true, "Menschenrechte kann man nicht verkaufen.", [["unveräußerlich", true], ["universell", false], ["gleich für alle", false]]], ["Ein Mädchen aus Syrien und ein Bub aus Linz haben dieselben Rechte.", true, "Alle Menschen haben dieselben Rechte.", [["gleich für alle", true], ["unteilbar", false], ["unveräußerlich", false]]], ["Ein Land sagt: „Bei uns gibt es Schulen, aber niemand darf seine Meinung sagen.“ Das ist nicht in Ordnung.", true, "Ein Staat darf sich nicht nur einige Rechte aussuchen.", [["unteilbar", true], ["universell", false], ["unveräußerlich", false]]], ["Ich darf ungestört lernen. Darum störe ich auch die anderen nicht beim Lernen.", true, "Zu jedem Recht gehört auch eine Pflicht.", [["Rechte und Pflichten", true], ["gleich für alle", false], ["universell", false]]]], "wusstest": "Weil Menschenrechte unveräußerlich sind, kann man auch nicht freiwillig auf sie verzichten. Niemand kann zum Beispiel einen Vertrag unterschreiben, mit dem er sich selbst zum Sklaven macht – so ein Vertrag ist ungültig."}, {"id": "pflicht", "type": "paare", "links": "Mein Recht", "rechts": "Meine Pflicht", "label": "Recht und Pflicht", "titel": "Zu jedem Recht gehört eine Pflicht", "task": "Tippe links ein Recht an und dann rechts die passende Pflicht.", "data": [["Ich darf meine Meinung sagen.", "Ich lasse auch andere ihre Meinung sagen."], ["Ich darf meine Religion ausüben.", "Ich respektiere auch andere Religionen."], ["Meine Nachrichten sind privat.", "Ich lese nicht heimlich die Nachrichten von anderen."], ["Niemand darf mich wegen meines Aussehens auslachen.", "Ich lache auch niemanden wegen seines Aussehens aus."], ["Ich darf in die Schule gehen und lernen.", "Ich störe die anderen nicht beim Lernen."]], "wusstest": "Auch in der Allgemeinen Erklärung der Menschenrechte stehen Pflichten: In Artikel 29 heißt es, dass jeder Mensch auch Pflichten gegenüber der Gemeinschaft hat."}, {"id": "stimmt", "type": "quiz", "label": "Stimmt das?", "titel": "Stimmt das?", "task": "Lies jeden Satz und entscheide: ja oder nein?", "data": [["Ein König darf bestimmen, dass in seinem Land keine Menschenrechte gelten.", false, "Menschenrechte gelten überall – auch dort, wo ein König herrscht.", [["ja", true], ["nein", false]]], ["Ein Baby hat genauso Menschenrechte wie ein Erwachsener.", true, "Menschenrechte hat man von Geburt an.", [["ja", true], ["nein", false]]], ["Wer Geld hat, bekommt mehr Menschenrechte.", false, "Alle Menschen haben gleich viele Rechte.", [["ja", true], ["nein", false]]], ["Ich muss die Rechte der anderen achten.", true, "Das ist meine Pflicht.", [["ja", true], ["nein", false]]], ["Man kann seine Menschenrechte einem Freund schenken.", false, "Menschenrechte sind unveräußerlich.", [["ja", true], ["nein", false]]], ["Das Recht auf Bildung ist wichtiger als die Meinungsfreiheit.", false, "Alle Menschenrechte sind gleich wichtig – sie sind unteilbar.", [["ja", true], ["nein", false]]]], "wusstest": "Auch Menschen, die im Gefängnis sind, haben Menschenrechte. Sie dürfen zum Beispiel nicht gefoltert werden und müssen genug zu essen bekommen."}, {"id": "quiz", "type": "quiz", "label": "Quiz", "titel": "Quiz: Wer schützt die Menschenrechte?", "task": "Tippe auf die richtige Antwort. Manches ist neu – rate einfach!", "data": [["In welcher Stadt ist der Hauptsitz der UNO?", true, "", [["New York", true], ["Wien", false], ["Berlin", false]]], ["Wie viele Staaten sind Mitglied der UNO?", true, "Fast alle Staaten der Welt sind dabei.", [["193", true], ["12", false], ["1000", false]]], ["Das Zeichen von Amnesty International ist …", true, "Die Kerze steht für Hoffnung, der Stacheldraht für Gefangenschaft.", [["eine Kerze mit Stacheldraht", true], ["ein roter Apfel", false], ["ein Fußball", false]]], ["Wo können sich Menschen in Österreich beschweren, wenn ein Amt sie unfair behandelt?", true, "Die Volksanwaltschaft prüft Beschwerden über Ämter und Behörden.", [["bei der Volksanwaltschaft", true], ["beim Supermarkt", false], ["beim Fußballverein", false]]]], "wusstest": "Die UNO hat auch ein Büro in Wien! Die UNO-City an der Donau ist einer von vier großen UNO-Standorten auf der Welt."}]};
+const $=s=>document.querySelector(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function flash(e){e.classList.remove("wrong");void e.offsetWidth;e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),400)}
+const done={};
+function status(t,txt,good){const s=t.querySelector(".status");s.textContent=txt;s.className="status"+(good?" good":"")}
+function markDone(t){done[t.dataset.id]=true;const th=t.querySelector(".think.wd");if(th)th.hidden=false;update()}
+function unDone(t){done[t.dataset.id]=false;const th=t.querySelector(".think.wd");if(th)th.hidden=true;update()}
+function update(){
+ const n=CFG.tabs.length,k=CFG.tabs.filter(x=>done[x.id]).length;
+ $("#bar").style.width=(100*k/n)+"%";$("#prog").textContent=`${k} von ${n} geschafft`;
+ document.querySelectorAll("#nav button").forEach(b=>{let ok=b.querySelector(".ok");
+  if(done[b.dataset.tab]&&!ok){ok=el("span","ok","✓");ok.setAttribute("aria-label","geschafft");b.append(ok)}
+  if(!done[b.dataset.tab]&&ok)ok.remove()});
+ $("#final").hidden=k!==n;
+}
+
+/* ---------- Typen ---------- */
+const TYPES={
+ paare(t,c){
+  const box=el("div","pairs"),L=el("div","col"),R=el("div","col");
+  L.append(el("h3",null,c.links||"Begriff"));R.append(el("h3",null,c.rechts||"Erklärung"));box.append(L,R);t.body.append(box);
+  let sel=null,cnt=0,miss=0;
+  c.data.forEach((p,i)=>{const b=el("button","card",p[0]);b.dataset.i=i;
+   b.onclick=()=>{if(b.classList.contains("done"))return;L.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i};L.append(b)});
+  shuffle(c.data.map((p,i)=>i)).forEach(i=>{const b=el("button","card",c.data[i][1]);
+   b.onclick=()=>{if(b.classList.contains("done"))return;
+    if(sel===null){status(t.sec,"Tippe zuerst links einen Begriff an.");return}
+    if(sel===i){b.classList.add("done");const lb=L.querySelector(`[data-i="${i}"]`);lb.classList.remove("sel");lb.classList.add("done");sel=null;cnt++;
+     if(cnt===c.data.length){status(t.sec,`Geschafft! Alle ${cnt} Paare stimmen (Fehlversuche: ${miss}).`,true);markDone(t.sec)}
+     else status(t.sec,`Richtig! Noch ${c.data.length-cnt} Paare.`)}
+    else{miss++;flash(b);status(t.sec,"Das passt nicht. Versuch es noch einmal.")}};R.append(b)});
+ },
+ gruppen(t,c){
+  const P=el("div","pool"),Z=el("div","zones");Z.style.gridTemplateColumns=`repeat(${c.gruppen.length},1fr)`;t.body.append(P,Z);
+  let sel=null,left=c.data.length,miss=0;
+  shuffle(c.data).forEach(it=>{const b=el("button","card",it[0]);b._g=it[1];b._n=it[2]||"";
+   b.onclick=()=>{P.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};P.append(b)});
+  c.gruppen.forEach((g,gi)=>{const z=el("button","zone");z.append(el("strong",null,g));
+   z.onclick=()=>{if(!sel){status(t.sec,"Tippe zuerst eine Karte an.");return}
+    if(sel._g===gi){z.append(el("span","placed",sel.textContent));const note=sel._n;sel.remove();sel=null;left--;
+     if(left===0){status(t.sec,`Geschafft! Alles richtig zugeordnet (Fehlversuche: ${miss}).`,true);markDone(t.sec)}
+     else status(t.sec,"Richtig! "+(note?note+" ":"")+`Noch ${left} übrig.`)}
+    else{miss++;flash(z);status(t.sec,"Das gehört woanders hin. "+(sel._n?"Tipp: "+sel._n:"Versuch es noch einmal."))}};Z.append(z)});
+ },
+ reihenfolge(t,c){
+  const L=el("ol","order"),tools=el("div","tools"),chk=el("button","btn","Prüfen");tools.append(chk);t.body.append(L,tools);
+  let cur;do{cur=shuffle(c.data.map((x,i)=>i))}while(cur.every((v,i)=>v===i));
+  function render(checked){L.innerHTML="";cur.forEach((idx,pos)=>{const li=el("li");if(checked)li.className=idx===pos?"right":"off";
+   li.append(el("span","num",pos+1),el("span","txt",c.data[idx]));
+   const up=el("button","mv","↑");up.setAttribute("aria-label","nach oben");up.disabled=pos===0;
+   const dn=el("button","mv","↓");dn.setAttribute("aria-label","nach unten");dn.disabled=pos===cur.length-1;
+   up.onclick=()=>{[cur[pos-1],cur[pos]]=[cur[pos],cur[pos-1]];render(false);L.children[pos-1].querySelector(".mv").focus()};
+   dn.onclick=()=>{[cur[pos+1],cur[pos]]=[cur[pos],cur[pos+1]];render(false);L.children[pos+1].querySelectorAll(".mv")[1].focus()};
+   li.append(up,dn);L.append(li)})}
+  render(false);
+  chk.onclick=()=>{render(true);const n=cur.filter((v,i)=>v===i).length;
+   if(n===c.data.length){status(t.sec,"Geschafft! Die Reihenfolge stimmt.",true);markDone(t.sec)}
+   else status(t.sec,`${n} von ${c.data.length} stehen schon richtig. Die orangen Karten musst du noch verschieben.`)};
+ },
+ luecke(t,c){
+  // c.text: Text mit [Lösung] als Lücken; c.extra: falsche Wörter
+  const parts=c.text.split(/\[([^\]]+)\]/),sols=[];const p=el("p","gaptext");
+  parts.forEach((s,i)=>{if(i%2===0)p.append(document.createTextNode(s));else{const g=el("span","gap","…");sols.push(s);g.dataset.k=sols.length-1;p.append(g)}});
+  const P=el("div","pool");t.body.append(P,p);
+  let k=0,miss=0;const gaps=()=>p.querySelectorAll(".gap");
+  function mark(){gaps().forEach((g,i)=>g.classList.toggle("next",i===k))}
+  shuffle(sols.concat(c.extra||[])).forEach(w=>{const b=el("button","card",w);
+   b.onclick=()=>{if(k>=sols.length)return;
+    if(w===sols[k]){const g=gaps()[k];g.textContent=w;g.classList.add("filled");b.remove();k++;mark();
+     if(k===sols.length){status(t.sec,`Geschafft! Alle Lücken sind richtig gefüllt (Fehlversuche: ${miss}).`,true);markDone(t.sec)}
+     else status(t.sec,"Richtig! Weiter zur nächsten Lücke.")}
+    else{miss++;flash(b);status(t.sec,"Das passt nicht in die orange Lücke.")}};P.append(b)});
+  mark();
+ },
+ quiz(t,c){
+  const L=el("div");t.body.append(L);let ans=0,right=0;
+  c.data.forEach((q,i)=>{const d=el("div","q");d.append(el("p",null,`${i+1}. ${q[0]}`));const a=el("div","ans"),fb=el("p","fb");
+   const o0=q[3]||[["richtig",true],["falsch",false]];const opts=o0.length>2?shuffle(o0):o0;
+   opts.forEach(([lab,val])=>{const b=el("button",null,lab);
+    b.onclick=()=>{a.querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add("chosen");ans++;
+     if(val===q[1]){right++;fb.textContent="Stimmt! "+q[2];fb.className="fb good"}
+     else{const lr=opts.find(o=>o[1]===q[1])[0];fb.textContent=`Leider nicht. Richtig ist: ${lr}. ${q[2]}`;fb.className="fb bad"}
+     if(ans===c.data.length){status(t.sec,`Fertig! Du hast ${right} von ${c.data.length} richtig.`,true);markDone(t.sec)}};a.append(b)});
+   d.append(a,fb);L.append(d)});
+ }
+};
+
+/* ---------- Aufbau ---------- */
+const nav=$("#nav"),panels=$("#panels");
+function build(c){
+ const old=document.getElementById(c.id);
+ const sec=el("section");sec.id=c.id;sec.dataset.id=c.id;sec.setAttribute("role","tabpanel");
+ sec.append(el("h2",null,c.titel),el("p","task",c.task));
+ const body=el("div");sec.append(body);
+ const st=el("div","status");st.setAttribute("aria-live","polite");sec.append(st);
+ if(c.wusstest){const th=el("div","think wd");th.hidden=true;th.append(el("b",null,"Wusstest du?"),document.createTextNode(c.wusstest));sec.append(th)}
+ const tools=el("div","tools"),rs=el("button","btn ghost","Nochmal von vorne");rs.onclick=()=>{const h=sec.hidden;build(c);document.getElementById(c.id).hidden=h};tools.append(rs);sec.append(tools);
+ TYPES[c.type]({sec,body},c);
+ if(old){sec.hidden=old.hidden;old.replaceWith(sec)}else panels.append(sec);
+ unDone(sec);
+}
+CFG.tabs.forEach(c=>{const b=el("button",null,c.label);b.dataset.tab=c.id;b.setAttribute("role","tab");nav.append(b);build(c)});
+function show(k){if(!CFG.tabs.some(x=>x.id===k))k=CFG.tabs[0].id;
+ CFG.tabs.forEach(x=>{document.getElementById(x.id).hidden=x.id!==k});
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k))}
+nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.tab);try{history.replaceState(null,"","#"+b.dataset.tab)}catch(e){}}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));update();
+</script>
+</body>
+</html>
