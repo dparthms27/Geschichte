@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pythagoras im Quader und Würfel – Übungen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#EEF5F4; --surface:#FFFFFF; --ink:#18302F; --muted:#4F6766;
+ --teal:#1F6F78; --teal-soft:#D5E8E8; --orange:#C9661A; --orange-soft:#FBE3CC; --line:#C5D9D8;
+ --on-teal:#FFFFFF; color-scheme: light; box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){
+  --bg:#0F1C1D; --surface:#172A2B; --ink:#E6F0EF; --muted:#A3BAB8;
+  --teal:#5FB7BF; --teal-soft:#1E3F42; --orange:#F0A25A; --orange-soft:#3E2A17; --line:#2C4547;
+  --on-teal:#0F1C1D; color-scheme: dark;
+ }
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif;font-size:1.15rem;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:1.5rem 1rem 3rem}
+header h1{font-family:Caladea,Cambria,Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;margin:.2rem 0 .3rem;color:var(--teal)}
+header p{margin:0;color:var(--muted)}
+.progress{display:flex;align-items:center;gap:.7rem;margin:1rem 0 1.2rem}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--teal-soft);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+.progress small{color:var(--muted);font-size:.95rem;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+nav button{font:inherit;font-size:1rem;padding:.55rem .9rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--teal);color:var(--on-teal)}
+nav button .ok{margin-left:.35rem}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.2rem 1.5rem}
+section[hidden]{display:none}
+h2{font-family:Caladea,Cambria,Georgia,serif;font-size:1.6rem;margin:0 0 .3rem}
+.task{margin:0 0 1rem;color:var(--muted)}
+.status{margin-top:1rem;min-height:1.5em;font-weight:700}
+.status.good{color:var(--teal)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{font:inherit;font-size:1rem;padding:.6rem 1.1rem;border-radius:10px;border:2px solid var(--teal);cursor:pointer;background:var(--teal);color:var(--on-teal)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.card{font:inherit;text-align:left;width:100%;padding:.65rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.card.sel{border-color:var(--orange);background:var(--orange-soft)}
+.card.done{border-color:var(--teal);background:var(--teal-soft);cursor:default}
+.wrong{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.wrong{animation:none;border-color:var(--orange)!important}}
+.pairs{display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem 1rem}
+.col{display:flex;flex-direction:column;gap:.5rem}
+.col h3{margin:0 0 .2rem;font-size:1rem;color:var(--muted);font-weight:400}
+.pool{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.pool .card{width:auto}
+.zones{display:grid;gap:.7rem}
+.zone{border:2px dashed var(--teal);border-radius:12px;padding:.6rem;min-height:140px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:.4rem}
+.zone strong{font-family:Caladea,Cambria,Georgia,serif;font-size:1.25rem;color:var(--teal)}
+.zone .placed{font-size:1rem;background:var(--teal-soft);border-radius:8px;padding:.35rem .5rem}
+.zone.wrong{border-color:var(--orange)}
+ol.order{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem}
+ol.order li{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+ol.order li .num{font-family:Caladea,Cambria,Georgia,serif;font-weight:700;color:var(--teal);min-width:1.4rem;text-align:center}
+ol.order li .txt{flex:1}
+ol.order li.right{border-color:var(--teal);background:var(--teal-soft)}
+ol.order li.off{border-color:var(--orange);background:var(--orange-soft)}
+.mv{font:inherit;width:2.4rem;height:2.4rem;border-radius:8px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer;font-size:1.1rem}
+.mv:disabled{opacity:.35;cursor:default}
+.think{margin-top:1rem;padding:.8rem 1rem;border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0}
+.think b{display:block;color:var(--orange);margin-bottom:.15rem}
+.q{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.q:last-of-type{border-bottom:0}
+.q p{margin:0 0 .45rem}
+.q .ans{display:flex;gap:.5rem;flex-wrap:wrap}
+.q .ans button{font:inherit;font-size:1rem;padding:.45rem 1rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer}
+.q .ans button:disabled{cursor:default;opacity:.6}
+.q .ans button.chosen{opacity:1;background:var(--teal);color:var(--on-teal)}
+.q .fb{margin:.4rem 0 0;font-size:1rem}
+.q .fb.good{color:var(--teal)} .q .fb.bad{color:var(--orange)}
+.gaptext{line-height:2.4;font-size:1.15rem}
+.gap{display:inline-block;min-width:7.5rem;padding:0 .5rem;border-bottom:2px solid var(--teal);text-align:center;color:var(--muted)}
+.gap.next{border-bottom-color:var(--orange);background:var(--orange-soft);border-radius:6px 6px 0 0}
+.gap.filled{color:var(--teal);font-weight:700}
+.rq{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.rq p{margin:0 0 .45rem}
+.rq .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.rq input{font:inherit;width:8rem;padding:.4rem .6rem;border-radius:10px;border:2px solid var(--teal);background:var(--surface);color:var(--ink)}
+.rq input.ok{background:var(--teal-soft)} .rq input.bad{border-color:var(--orange);background:var(--orange-soft)}
+.rq .fb{margin:.4rem 0 0;font-size:1rem}.rq .fb.good{color:var(--teal)}.rq .fb.bad{color:var(--orange)}
+.final{margin-top:1.2rem;padding:1rem 1.2rem;border-radius:14px;background:var(--teal);color:var(--on-teal);font-size:1.15rem}
+.final[hidden]{display:none}
+.final strong{font-family:Caladea,Cambria,Georgia,serif;font-size:1.4rem;display:block}
+@media (max-width:640px){.pairs{grid-template-columns:1fr}.zones{grid-template-columns:1fr!important}.zone{min-height:90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <p>Mathematik, 4. Klasse – Pythagoras in Körpern</p>
+ <h1>Pythagoras im Quader und Würfel</h1>
+ <p>Fünf Übungen. Du kannst sie in beliebiger Reihenfolge machen. Taschenrechner erlaubt!</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><small id="prog"></small></div>
+<nav role="tablist" aria-label="Übungen" id="nav"></nav>
+<div id="panels"></div>
+<div class="final" id="final" hidden><strong>Alle Übungen geschafft! 🎉</strong>Super gemacht. Schreib die wichtigsten Begriffe noch einmal in deine Mappe.</div>
+</div>
+
+<script>
+const CFG={"titel": "Pythagoras im Quader und Würfel", "ober": "Mathematik, 4. Klasse – Pythagoras in Körpern", "unter": "Fünf Übungen. Du kannst sie in beliebiger Reihenfolge machen. Taschenrechner erlaubt!", "tabs": [{"id": "detektiv", "type": "quiz", "label": "Dreieck-Detektiv", "titel": "Dreieck-Detektiv", "task": "Welches rechtwinklige Dreieck brauchst du? Tippe auf die richtige Antwort.", "data": [["Du willst die Flächendiagonale d der Grundfläche berechnen. Welche Seiten bilden das rechtwinklige Dreieck?", true, "d² = a² + b²", [["a, b und d", true], ["a, c und e", false], ["d, c und e", false]]], ["Du willst die Raumdiagonale e berechnen und kennst d schon. Welche Seiten bilden das Dreieck?", true, "e² = d² + c²", [["d, c und e", true], ["a, b und d", false], ["a, b und c", false]]], ["Wo liegt der rechte Winkel im Dreieck aus d, c und e?", true, "Die Kante c steht senkrecht auf der Grundfläche.", [["zwischen d und c", true], ["zwischen d und e", false], ["zwischen c und e", false]]], ["Welche Seite ist im Dreieck aus d, c und e die Hypotenuse?", true, "Die Hypotenuse liegt immer gegenüber dem rechten Winkel.", [["e", true], ["d", false], ["c", false]]], ["Welche Formel gilt für die Raumdiagonale eines Würfels?", true, "", [["e = a · √3", true], ["e = a · √2", false], ["e = 3 · a", false]]]], "wusstest": "Ein Quader hat genau 4 Raumdiagonalen – und alle vier sind gleich lang. Sie schneiden sich genau im Mittelpunkt des Quaders."}, {"id": "rechnen", "type": "rechnen", "label": "Schnell gerechnet", "titel": "Schnell gerechnet", "task": "Rechne mit dem Taschenrechner und gib das Ergebnis ein. Runde auf zwei Nachkommastellen. Du hast zwei Versuche.", "data": [["Würfel mit a = 5 cm: Wie lang ist die Flächendiagonale d?", 7.07, 0.02, "cm", "d = 5 · √2 ≈ 7,07 cm"], ["Würfel mit a = 5 cm: Wie lang ist die Raumdiagonale e?", 8.66, 0.02, "cm", "e = 5 · √3 ≈ 8,66 cm"], ["Quader mit a = 6 cm, b = 8 cm: Wie lang ist die Flächendiagonale d?", 10, 0.01, "cm", "d² = 36 + 64 = 100 → d = 10 cm"], ["Quader mit a = 2 cm, b = 3 cm, c = 6 cm: Wie lang ist die Raumdiagonale e?", 7, 0.01, "cm", "e² = 4 + 9 + 36 = 49 → e = 7 cm"], ["Quader mit a = 3 m, b = 4 m und e = 13 m: Wie hoch ist der Quader (c)?", 12, 0.01, "m", "d = 5 m, c² = 169 − 25 = 144 → c = 12 m"]], "wusstest": "Bei manchen Quadern kommt für alle Kanten und die Raumdiagonale eine ganze Zahl heraus, zum Beispiel 2 – 3 – 6 – 7 oder 1 – 4 – 8 – 9. Solche Zahlen heißen „pythagoreische Quadrupel“."}, {"id": "passt", "type": "quiz", "label": "Passt es hinein?", "titel": "Passt es hinein?", "task": "Rechne die Raumdiagonale aus und entscheide: Passt der Gegenstand schräg hinein?", "data": [["Ein Regenschirm (90 cm) in einen Koffer mit 70 cm × 45 cm × 30 cm.", false, "e = √(4900 + 2025 + 900) ≈ 88,5 cm – um 1,5 cm zu kurz!", [["passt", true], ["passt nicht", false]]], ["Ein Skistock (1,20 m) in eine Box mit 1,0 m × 0,6 m × 0,4 m.", true, "e = √(1 + 0,36 + 0,16) ≈ 1,23 m – knapp, aber er passt.", [["passt", true], ["passt nicht", false]]], ["Ein Lineal (30 cm) in ein Federpennal mit 20 cm × 6 cm × 4 cm.", false, "e = √(400 + 36 + 16) ≈ 21,3 cm – viel zu kurz.", [["passt", true], ["passt nicht", false]]], ["Ein Billardqueue (1,45 m) in einen Kofferraum mit 1,0 m × 1,1 m × 0,5 m.", true, "e = √(1 + 1,21 + 0,25) ≈ 1,57 m – er passt.", [["passt", true], ["passt nicht", false]]]], "wusstest": "Möbelpacker nutzen genau diesen Trick: Ein langes Brett, das gerade nicht in den Lift passt, passt oft schräg hinein – entlang der Raumdiagonale."}, {"id": "zaehlen", "type": "quiz", "label": "Zähl mit!", "titel": "Zähl mit!", "task": "Stell dir einen Würfel vor. Tippe auf die richtige Anzahl.", "data": [["Wie viele Kanten hat ein Würfel?", true, "4 unten, 4 oben, 4 senkrecht.", [["12", true], ["8", false], ["6", false]]], ["Wie viele Flächendiagonalen hat ein Würfel?", true, "6 Flächen mit je 2 Diagonalen.", [["12", true], ["6", false], ["4", false]]], ["Wie viele Raumdiagonalen hat ein Würfel?", true, "Von jeder der 8 Ecken geht eine weg – jede wird doppelt gezählt.", [["4", true], ["8", false], ["12", false]]], ["Wie viele Ecken hat ein Würfel?", true, "", [["8", true], ["6", false], ["12", false]]]], "wusstest": "Für jeden Körper mit ebenen Flächen gilt die Formel von Euler: Ecken − Kanten + Flächen = 2. Beim Würfel: 8 − 12 + 6 = 2."}, {"id": "quiz", "type": "quiz", "label": "Quiz", "titel": "Quiz: Weißt du das schon?", "task": "Tippe auf die richtige Antwort. Manches ist neu – rate einfach!", "data": [["Auf welcher Insel wurde Pythagoras geboren?", true, "Samos liegt in Griechenland, ganz nah an der Türkei.", [["Samos", true], ["Sizilien", false], ["Mallorca", false]]], ["Ungefähr wann lebte Pythagoras?", true, "Er lebte vor etwa 2500 Jahren.", [["um 550 vor Christus", true], ["um 1500 nach Christus", false], ["um 1900", false]]], ["Ein Würfel hat a = 1 m. Wie lang ist ungefähr seine Raumdiagonale?", true, "√3 ≈ 1,73 m", [["1,73 m", true], ["3 m", false], ["1 m", false]]], ["Was ist immer länger: die Flächendiagonale d oder die Raumdiagonale e?", true, "e ist die Hypotenuse im Dreieck mit d – also immer länger.", [["die Raumdiagonale e", true], ["die Flächendiagonale d", false], ["beide gleich lang", false]]]], "wusstest": "Den Satz kannten schon die Babylonier – über 1000 Jahre vor Pythagoras! Auf einer alten Tontafel (Plimpton 322) stehen viele rechtwinklige Dreiecke."}]};
+const $=s=>document.querySelector(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function flash(e){e.classList.remove("wrong");void e.offsetWidth;e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),400)}
+const done={};
+function status(t,txt,good){const s=t.querySelector(".status");s.textContent=txt;s.className="status"+(good?" good":"")}
+function markDone(t){done[t.dataset.id]=true;const th=t.querySelector(".think.wd");if(th)th.hidden=false;update()}
+function unDone(t){done[t.dataset.id]=false;const th=t.querySelector(".think.wd");if(th)th.hidden=true;update()}
+function update(){
+ const n=CFG.tabs.length,k=CFG.tabs.filter(x=>done[x.id]).length;
+ $("#bar").style.width=(100*k/n)+"%";$("#prog").textContent=`${k} von ${n} geschafft`;
+ document.querySelectorAll("#nav button").forEach(b=>{let ok=b.querySelector(".ok");
+  if(done[b.dataset.tab]&&!ok){ok=el("span","ok","✓");ok.setAttribute("aria-label","geschafft");b.append(ok)}
+  if(!done[b.dataset.tab]&&ok)ok.remove()});
+ $("#final").hidden=k!==n;
+}
+
+/* ---------- Typen ---------- */
+const TYPES={
+ paare(t,c){
+  const box=el("div","pairs"),L=el("div","col"),R=el("div","col");
+  L.append(el("h3",null,c.links||"Begriff"));R.append(el("h3",null,c.rechts||"Erklärung"));box.append(L,R);t.body.append(box);
+  let sel=null,cnt=0,miss=0;
+  c.data.forEach((p,i)=>{const b=el("button","card",p[0]);b.dataset.i=i;
+   b.onclick=()=>{if(b.classList.contains("done"))return;L.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i};L.append(b)});
+  shuffle(c.data.map((p,i)=>i)).forEach(i=>{const b=el("button","card",c.data[i][1]);
+   b.onclick=()=>{if(b.classList.contains("done"))return;
+    if(sel===null){status(t.sec,"Tippe zuerst links einen Begriff an.");return}
+    if(sel===i){b.classList.add("done");const lb=L.querySelector(`[data-i="${i}"]`);lb.classList.remove("sel");lb.classList.add("done");sel=null;cnt++;
+     if(cnt===c.data.length){status(t.sec,`Geschafft! Alle ${cnt} Paare stimmen (Fehlversuche: ${miss}).`,true);markDone(t.sec)}
+     else status(t.sec,`Richtig! Noch ${c.data.length-cnt} Paare.`)}
+    else{miss++;flash(b);status(t.sec,"Das passt nicht. Versuch es noch einmal.")}};R.append(b)});
+ },
+ gruppen(t,c){
+  const P=el("div","pool"),Z=el("div","zones");Z.style.gridTemplateColumns=`repeat(${c.gruppen.length},1fr)`;t.body.append(P,Z);
+  let sel=null,left=c.data.length,miss=0;
+  shuffle(c.data).forEach(it=>{const b=el("button","card",it[0]);b._g=it[1];b._n=it[2]||"";
+   b.onclick=()=>{P.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};P.append(b)});
+  c.gruppen.forEach((g,gi)=>{const z=el("button","zone");z.append(el("strong",null,g));
+   z.onclick=()=>{if(!sel){status(t.sec,"Tippe zuerst eine Karte an.");return}
+    if(sel._g===gi){z.append(el("span","placed",sel.textContent));const note=sel._n;sel.remove();sel=null;left--;
+     if(left===0){status(t.sec,`Geschafft! Alles richtig zugeordnet (Fehlversuche: ${miss}).`,true);markDone(t.sec)}
+     else status(t.sec,"Richtig! "+(note?note+" ":"")+`Noch ${left} übrig.`)}
+    else{miss++;flash(z);status(t.sec,"Das gehört woanders hin. "+(sel._n?"Tipp: "+sel._n:"Versuch es noch einmal."))}};Z.append(z)});
+ },
+ reihenfolge(t,c){
+  const L=el("ol","order"),tools=el("div","tools"),chk=el("button","btn","Prüfen");tools.append(chk);t.body.append(L,tools);
+  let cur;do{cur=shuffle(c.data.map((x,i)=>i))}while(cur.every((v,i)=>v===i));
+  function render(checked){L.innerHTML="";cur.forEach((idx,pos)=>{const li=el("li");if(checked)li.className=idx===pos?"right":"off";
+   li.append(el("span","num",pos+1),el("span","txt",c.data[idx]));
+   const up=el("button","mv","↑");up.setAttribute("aria-label","nach oben");up.disabled=pos===0;
+   const dn=el("button","mv","↓");dn.setAttribute("aria-label","nach unten");dn.disabled=pos===cur.length-1;
+   up.onclick=()=>{[cur[pos-1],cur[pos]]=[cur[pos],cur[pos-1]];render(false);L.children[pos-1].querySelector(".mv").focus()};
+   dn.onclick=()=>{[cur[pos+1],cur[pos]]=[cur[pos],cur[pos+1]];render(false);L.children[pos+1].querySelectorAll(".mv")[1].focus()};
+   li.append(up,dn);L.append(li)})}
+  render(false);
+  chk.onclick=()=>{render(true);const n=cur.filter((v,i)=>v===i).length;
+   if(n===c.data.length){status(t.sec,"Geschafft! Die Reihenfolge stimmt.",true);markDone(t.sec)}
+   else status(t.sec,`${n} von ${c.data.length} stehen schon richtig. Die orangen Karten musst du noch verschieben.`)};
+ },
+ luecke(t,c){
+  // c.text: Text mit [Lösung] als Lücken; c.extra: falsche Wörter
+  const parts=c.text.split(/\[([^\]]+)\]/),sols=[];const p=el("p","gaptext");
+  parts.forEach((s,i)=>{if(i%2===0)p.append(document.createTextNode(s));else{const g=el("span","gap","…");sols.push(s);g.dataset.k=sols.length-1;p.append(g)}});
+  const P=el("div","pool");t.body.append(P,p);
+  let k=0,miss=0;const gaps=()=>p.querySelectorAll(".gap");
+  function mark(){gaps().forEach((g,i)=>g.classList.toggle("next",i===k))}
+  shuffle(sols.concat(c.extra||[])).forEach(w=>{const b=el("button","card",w);
+   b.onclick=()=>{if(k>=sols.length)return;
+    if(w===sols[k]){const g=gaps()[k];g.textContent=w;g.classList.add("filled");b.remove();k++;mark();
+     if(k===sols.length){status(t.sec,`Geschafft! Alle Lücken sind richtig gefüllt (Fehlversuche: ${miss}).`,true);markDone(t.sec)}
+     else status(t.sec,"Richtig! Weiter zur nächsten Lücke.")}
+    else{miss++;flash(b);status(t.sec,"Das passt nicht in die orange Lücke.")}};P.append(b)});
+  mark();
+ },
+ rechnen(t,c){
+  // c.data: [Frage, Lösung, Toleranz, Einheit, Rechenweg]
+  const L=el("div");t.body.append(L);let fertig=0;
+  c.data.forEach((q,i)=>{const d=el("div","rq");d.append(el("p",null,`${i+1}. ${q[0]}`));
+   const row=el("div","row"),inp=el("input");inp.inputMode="decimal";inp.placeholder="Ergebnis";const unit=el("span",null,q[3]||"");const b=el("button","btn","Prüfen");const fb=el("p","fb");let tries=0,ok=false;
+   row.append(inp,unit,b);d.append(row,fb);L.append(d);
+   const check=()=>{if(ok)return;const v=parseFloat(inp.value.replace(",",".").replace(/\s/g,""));if(isNaN(v)){fb.textContent="Gib eine Zahl ein.";fb.className="fb bad";return}
+    tries++;if(Math.abs(v-q[1])<=q[2]){ok=true;inp.className="ok";inp.disabled=true;b.disabled=true;fb.textContent="Richtig! "+q[4];fb.className="fb good";fertig++}
+    else if(tries<2){inp.className="bad";fb.textContent="Noch nicht. Tipp: Zeichne das rechtwinklige Dreieck ein und rechne noch einmal.";fb.className="fb bad"}
+    else{ok=true;inp.className="bad";inp.disabled=true;b.disabled=true;fb.textContent="Lösung: "+String(q[1]).replace(".",",")+" "+(q[3]||"")+". "+q[4];fb.className="fb bad";fertig++}
+    if(fertig===c.data.length){status(t.sec,"Fertig! Alle Aufgaben bearbeitet.",true);markDone(t.sec)}};
+   b.onclick=check;inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()})});
+ },
+ quiz(t,c){
+  const L=el("div");t.body.append(L);let ans=0,right=0;
+  c.data.forEach((q,i)=>{const d=el("div","q");d.append(el("p",null,`${i+1}. ${q[0]}`));const a=el("div","ans"),fb=el("p","fb");
+   const o0=q[3]||[["richtig",true],["falsch",false]];const opts=o0.length>2?shuffle(o0):o0;
+   opts.forEach(([lab,val])=>{const b=el("button",null,lab);
+    b.onclick=()=>{a.querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add("chosen");ans++;
+     if(val===q[1]){right++;fb.textContent="Stimmt! "+q[2];fb.className="fb good"}
+     else{const lr=opts.find(o=>o[1]===q[1])[0];fb.textContent=`Leider nicht. Richtig ist: ${lr}. ${q[2]}`;fb.className="fb bad"}
+     if(ans===c.data.length){status(t.sec,`Fertig! Du hast ${right} von ${c.data.length} richtig.`,true);markDone(t.sec)}};a.append(b)});
+   d.append(a,fb);L.append(d)});
+ }
+};
+
+/* ---------- Aufbau ---------- */
+const nav=$("#nav"),panels=$("#panels");
+function build(c){
+ const old=document.getElementById(c.id);
+ const sec=el("section");sec.id=c.id;sec.dataset.id=c.id;sec.setAttribute("role","tabpanel");
+ sec.append(el("h2",null,c.titel),el("p","task",c.task));
+ const body=el("div");sec.append(body);
+ const st=el("div","status");st.setAttribute("aria-live","polite");sec.append(st);
+ if(c.wusstest){const th=el("div","think wd");th.hidden=true;th.append(el("b",null,"Wusstest du?"),document.createTextNode(c.wusstest));sec.append(th)}
+ const tools=el("div","tools"),rs=el("button","btn ghost","Nochmal von vorne");rs.onclick=()=>{const h=sec.hidden;build(c);document.getElementById(c.id).hidden=h};tools.append(rs);sec.append(tools);
+ TYPES[c.type]({sec,body},c);
+ if(old){sec.hidden=old.hidden;old.replaceWith(sec)}else panels.append(sec);
+ unDone(sec);
+}
+CFG.tabs.forEach(c=>{const b=el("button",null,c.label);b.dataset.tab=c.id;b.setAttribute("role","tab");nav.append(b);build(c)});
+function show(k){if(!CFG.tabs.some(x=>x.id===k))k=CFG.tabs[0].id;
+ CFG.tabs.forEach(x=>{document.getElementById(x.id).hidden=x.id!==k});
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k))}
+nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.tab);try{history.replaceState(null,"","#"+b.dataset.tab)}catch(e){}}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));update();
+</script>
+</body>
+</html>
