@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demokratie und Diktatur – Übungen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF5F4;--surface:#FFFFFF;--ink:#18302F;--muted:#4F6766;--teal:#1F6F78;--teal-soft:#D5E8E8;--orange:#C9661A;--orange-soft:#FBE3CC;--line:#C5D9D8;--on-teal:#FFFFFF;
+--blue:#2457A6;--blue-soft:#DCE6F7;--red:#B3261E;--red-soft:#F7DAD7;--gold:#B8860B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1C1D;--surface:#172A2B;--ink:#E6F0EF;--muted:#A3BAB8;--teal:#5FB7BF;--teal-soft:#1E3F42;--orange:#F0A25A;--orange-soft:#3E2A17;--line:#2C4547;--on-teal:#0F1C1D;--blue:#7FA8EC;--blue-soft:#1C2C47;--red:#F08A80;--red-soft:#45201D;--gold:#E8C15A;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif;font-size:1.15rem;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:1.5rem 1rem 3rem}
+header h1{font-family:Caladea,Cambria,Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;margin:.2rem 0 .3rem;color:var(--teal)}
+header p{margin:0;color:var(--muted)}
+.vs{display:flex;align-items:center;gap:.6rem;margin:.9rem 0 1.2rem;font-weight:700}
+.vs .bar{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%)}
+.vs .d{color:var(--blue)}.vs .k{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+nav button{font:inherit;font-size:1rem;padding:.55rem .9rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--teal);color:var(--on-teal)}
+nav button .ok{margin-left:.35rem}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.2rem 1.5rem}
+section[hidden]{display:none}
+h2{font-family:Caladea,Cambria,Georgia,serif;font-size:1.6rem;margin:0 0 .3rem}
+h3{font-family:Caladea,Cambria,Georgia,serif;font-size:1.3rem;margin:0 0 .5rem}
+.task{margin:0 0 1rem;color:var(--muted)}
+.status{margin-top:1rem;min-height:1.5em;font-weight:700}
+.status.good{color:var(--teal)}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{font:inherit;font-size:1rem;padding:.6rem 1.1rem;border-radius:10px;border:2px solid var(--teal);cursor:pointer;background:var(--teal);color:var(--on-teal)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:disabled{opacity:.4;cursor:default}
+.card{font:inherit;text-align:left;padding:.6rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.card.sel{border-color:var(--orange);background:var(--orange-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem;min-height:2.8rem}
+.wrong{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.wrong,.pop{animation:none!important}}
+.intro{margin:0 0 1rem;padding:.8rem 1rem;border-left:5px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0}
+.wissen{margin-top:1rem;padding:.9rem 1.1rem;border:2px solid var(--teal);border-radius:12px;background:var(--teal-soft)}
+.wissen b{color:var(--teal)}
+.progress{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:.3rem 0 .8rem}
+.progress span{display:block;height:100%;background:var(--teal);transition:width .3s}
+/* Badge */
+#badge{display:none;margin:0 0 1rem;padding:1rem;border-radius:14px;border:3px solid var(--gold);background:var(--surface);text-align:center}
+#badge.on{display:block;animation:pop .5s}
+#badge .m{font-size:3rem;line-height:1}
+#badge b{font-family:Caladea,Cambria,Georgia,serif;font-size:1.6rem;color:var(--gold);display:block}
+/* Fälle */
+.case{position:relative;font-family:Caladea,Cambria,Georgia,serif;font-size:1.35rem;line-height:1.35;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:1.2rem 1.2rem 1.2rem 4.2rem;margin:.4rem 0 1rem;min-height:110px;animation:pop .3s}
+.case .ico{position:absolute;left:1rem;top:1rem;font-size:2.2rem}
+.case.d{border-color:var(--blue);background:var(--blue-soft)}
+.case.k{border-color:var(--red);background:var(--red-soft)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.big2 button{font:inherit;font-weight:700;font-size:1.2rem;padding:1rem .6rem;border-radius:14px;cursor:pointer;background:var(--surface)}
+.big2 .bd{border:3px solid var(--blue);color:var(--blue)}
+.big2 .bk{border:3px solid var(--red);color:var(--red)}
+.big2 .bd.on{background:var(--blue);color:#fff}.big2 .bk.on{background:var(--red);color:#fff}
+.big2 button:disabled{cursor:default}
+.big2 button:disabled:not(.on){opacity:.35}
+.big2 .e{display:block;font-size:2rem}
+.fb{min-height:3em;margin:.9rem 0 0}
+.fb .tag{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.good{color:var(--teal)}.bad{color:var(--orange)}
+.score{display:flex;justify-content:space-between;color:var(--muted);font-weight:700}
+/* Wahl */
+.mode{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.mode .chip{padding:.35rem .9rem;border-radius:999px;font-weight:700}
+.chip.d{background:var(--blue-soft);color:var(--blue)}.chip.k{background:var(--red-soft);color:var(--red)}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+.cand{font:inherit;text-align:center;padding:.8rem .6rem;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cand .f{font-size:2.4rem;display:block}
+.cand b{display:block;font-size:1.15rem}
+.cand small{display:block;color:var(--muted);font-size:.98rem;margin-top:.2rem}
+.cand.sel{border-color:var(--blue);background:var(--blue-soft)}
+.urnrow{display:flex;align-items:flex-end;justify-content:center;gap:1.5rem;margin:1.2rem 0 .4rem;min-height:120px}
+.urn{width:120px;height:90px;border:4px solid var(--ink);border-top-width:8px;border-radius:6px 6px 12px 12px;position:relative;display:grid;place-items:center;font-size:.9rem;font-weight:700;color:var(--muted)}
+.urn::before{content:"";position:absolute;top:-10px;left:35px;width:50px;height:6px;background:var(--bg);border-radius:3px}
+.ballot{width:56px;height:70px;background:#fff;border:2px solid var(--muted);border-radius:4px;display:grid;place-items:center;font-size:1.6rem;color:#18302F;transition:transform 1s ease-in,opacity 1s}
+.ballot.in{transform:translate(110px,10px) rotate(80deg) scale(.4);opacity:0}
+@media (prefers-reduced-motion: reduce){.ballot{transition:none}}
+.res{display:grid;gap:.4rem;margin-top:1rem}
+.res .r{display:grid;grid-template-columns:8.5em 1fr 3em;align-items:center;gap:.5rem}
+.res i{display:block;height:22px;border-radius:11px;background:var(--blue);width:0;transition:width 1.2s}
+.res .r.k i{background:var(--red)}
+.res .r.win b{color:var(--teal)}
+.res .n{font-weight:700;text-align:right}
+.kballot{max-width:360px;margin:0 auto;background:#FFFDF6;color:#18302F;border:3px solid var(--red);border-radius:10px;padding:1rem;text-align:center;box-shadow:0 6px 0 var(--red-soft)}
+.kballot .t{font-weight:700;letter-spacing:.05em;color:#B3261E}
+.kballot .nm{font-family:Caladea,Cambria,Georgia,serif;font-size:1.5rem;margin:.5rem 0}
+.eyes{font-size:1.6rem;text-align:center;margin:.6rem 0 0;min-height:2rem}
+.rf{border-top:1px solid var(--line);padding:.8rem 0 .4rem}
+.rf p.s{margin:0 0 .5rem;font-weight:700}
+.rf .opts{display:flex;gap:.5rem}
+.rf .ex{margin:.4rem 0 0;font-size:1.02rem}
+.card.right{border-color:var(--teal);background:var(--teal);color:var(--on-teal);cursor:default}
+.card.nope{border-color:var(--orange);background:var(--orange-soft)}
+/* Gewaltenteilung */
+.sport{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.6rem}
+.role{font:inherit;padding:.8rem .5rem;border-radius:14px;border:2px dashed var(--teal);background:transparent;color:var(--ink);cursor:pointer;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.role .e{font-size:2.3rem}
+.role b{font-size:1.05rem}
+.role .placed{background:var(--teal-soft);border-radius:8px;padding:.3rem .5rem;font-weight:700;color:var(--teal)}
+.role.filled{border-style:solid;cursor:default}
+.unfair{margin-top:1rem;padding:1rem;border-radius:12px;border:2px solid var(--red);background:var(--red-soft)}
+.board{display:flex;align-items:center;justify-content:center;gap:1rem;font-family:Caladea,Cambria,Georgia,serif;font-size:2.4rem;font-weight:700;margin:.4rem 0}
+.board small{font-family:Carlito,Calibri,Arial,sans-serif;font-size:1rem;font-weight:400;color:var(--muted);display:block;text-align:center}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.col{border:2px dashed var(--teal);border-radius:12px;padding:.7rem;min-height:190px;cursor:pointer;background:transparent;font:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:.4rem}
+.col h3{font-size:1.15rem;color:var(--teal);margin:0}
+.col .sub{font-size:.95rem;color:var(--muted);margin:-.3rem 0 .2rem}
+.col .placed{background:var(--teal-soft);border-radius:8px;padding:.35rem .55rem;font-size:1rem}
+.temple{display:block;width:100%;max-width:520px;height:auto;margin:.2rem auto 1rem}
+.temple .roof{fill:var(--teal)}
+.temple .pil{fill:var(--teal-soft);stroke:var(--teal);stroke-width:3;transition:fill .6s}
+.temple .pil.on{fill:var(--teal)}
+.temple text{font-family:Carlito,Calibri,Arial,sans-serif;font-weight:700;font-size:17px;text-anchor:middle;fill:var(--ink)}
+.temple .rt{fill:var(--on-teal);font-size:20px}
+/* Quiz */
+.quizgrid{display:grid;grid-template-columns:1fr 190px;gap:1.2rem}
+.qtext{font-family:Caladea,Cambria,Georgia,serif;font-size:1.45rem;line-height:1.25;margin:.2rem 0 1rem}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.answers button{font:inherit;text-align:left;padding:.75rem .9rem;border-radius:12px;border:2px solid var(--teal);background:var(--surface);color:var(--ink);cursor:pointer;position:relative;overflow:hidden}
+.answers button .l{font-weight:700;color:var(--orange);margin-right:.4rem}
+.answers button.right{background:var(--teal);color:var(--on-teal)}
+.answers button.right .l{color:var(--on-teal)}
+.answers button.bad{background:var(--orange-soft);border-color:var(--orange)}
+.answers button.gone{visibility:hidden}
+.answers button .pub{position:absolute;left:0;bottom:0;height:5px;background:var(--orange);transition:width .8s}
+.jokers{display:flex;gap:.5rem;margin-bottom:.8rem;flex-wrap:wrap}
+.jokers button{font:inherit;font-size:.98rem;padding:.4rem .8rem;border-radius:999px;border:2px solid var(--orange);background:var(--surface);color:var(--orange);cursor:pointer}
+.jokers button:disabled{opacity:.35;cursor:default;text-decoration:line-through}
+.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:.25rem;font-size:.98rem}
+.ladder li{display:flex;justify-content:space-between;gap:.4rem;padding:.25rem .6rem;border-radius:8px;color:var(--muted)}
+.ladder li.cur{background:var(--orange-soft);color:var(--ink);font-weight:700}
+.ladder li.ok{color:var(--teal);font-weight:700}
+.ladder li.miss{text-decoration:line-through}
+.qfb{min-height:1.5em;margin:.8rem 0 0}
+@media (max-width:680px){.big2,.sport,.cols3{grid-template-columns:1fr}.quizgrid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.ladder{flex-direction:row-reverse;flex-wrap:wrap}.ladder li span:last-child{display:none}.res .r{grid-template-columns:6.5em 1fr 2.5em}.role{min-height:0}.case{padding-left:3.6rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p>Geschichte, 2. Klasse – Längsschnitte und Vergleiche</p>
+  <h1>Demokratie und Diktatur</h1>
+  <p>Übungen zu den Arbeitsblättern „Demokratie und Diktatur“ und „Demokratie heute – in Österreich“.</p>
+  <div class="vs" aria-hidden="true"><span class="d">🗳️ Demokratie</span><span class="bar"></span><span class="k">Diktatur 🔒</span></div>
+</header>
+<div id="badge" role="status"><span class="m">🏅</span><b>Demokratie-Profi!</b>Du hast alle vier Übungen geschafft. Stark!</div>
+<nav role="tablist" aria-label="Übungen">
+  <button role="tab" data-tab="faelle">Wo bin ich hier?</button>
+  <button role="tab" data-tab="wahl">Die Klassensprecher-Wahl</button>
+  <button role="tab" data-tab="gewalten">Gewaltenteilung</button>
+  <button role="tab" data-tab="quiz">Wer wird Demokratie-Profi?</button>
+</nav>
+
+<section id="faelle" role="tabpanel">
+  <h2>Wo bin ich hier?</h2>
+  <p class="task">Stell dir vor, du reist durch verschiedene Länder. Lies, was dort passiert. Lebst du gerade in einer Demokratie oder in einer Diktatur?</p>
+  <div class="score"><span id="f-num"></span><span id="f-pts"></span></div>
+  <div class="progress" aria-hidden="true"><span id="f-bar" style="width:0"></span></div>
+  <div id="f-box"></div>
+  <div class="tools"><button class="btn ghost" data-reset="faelle">Nochmal von vorne</button></div>
+</section>
+
+<section id="wahl" role="tabpanel" hidden>
+  <h2>Die Klassensprecher-Wahl</h2>
+  <p class="task">Deine Klasse wählt eine Klassensprecherin oder einen Klassensprecher – einmal in einer Demokratie und einmal in einer Diktatur. Spiel beide Wahlen durch und vergleiche!</p>
+  <div id="w-box"></div>
+</section>
+
+<section id="gewalten" role="tabpanel" hidden>
+  <h2>Gewaltenteilung</h2>
+  <p class="task"><b>Teil 1:</b> Gewaltenteilung kennst du schon – vom Sport! Tippe eine Gewalt an und dann die passende Rolle im Spiel.</p>
+  <div class="pool" id="s-pool"></div>
+  <div class="sport" id="s-roles"></div>
+  <div class="status" id="s-status" aria-live="polite"></div>
+  <div id="s-unfair"></div>
+  <hr style="border:none;border-top:1px solid var(--line);margin:1.4rem 0">
+  <p class="task"><b>Teil 2:</b> Jetzt in Österreich. Tippe eine Karte an und dann die richtige Säule. Mit jeder vollen Säule steht der Staat stabiler.</p>
+  <svg class="temple" viewBox="0 0 520 250" aria-hidden="true">
+    <polygon class="roof" points="20,70 260,10 500,70"/><rect class="roof" x="20" y="70" width="480" height="22"/>
+    <text class="rt" x="260" y="58">Demokratie</text>
+    <rect class="pil" id="p-L" x="60" y="100" width="90" height="110" rx="4"/><rect class="pil" id="p-E" x="215" y="100" width="90" height="110" rx="4"/><rect class="pil" id="p-J" x="370" y="100" width="90" height="110" rx="4"/>
+    <rect class="roof" x="20" y="212" width="480" height="18"/>
+    <text x="105" y="248">Legislative</text><text x="260" y="248">Exekutive</text><text x="415" y="248">Judikative</text>
+  </svg>
+  <div class="pool" id="g-pool"></div>
+  <div class="cols3">
+    <button class="col" id="g-L"><h3>⚖️📜 Legislative</h3><p class="sub">macht die Gesetze</p></button>
+    <button class="col" id="g-E"><h3>🏛️🚓 Exekutive</h3><p class="sub">führt die Gesetze aus</p></button>
+    <button class="col" id="g-J"><h3>👩‍⚖️ Judikative</h3><p class="sub">urteilt, ob Gesetze eingehalten wurden</p></button>
+  </div>
+  <div class="status" id="g-status" aria-live="polite"></div>
+  <div class="tools"><button class="btn ghost" data-reset="gewalten">Nochmal von vorne</button></div>
+</section>
+
+<section id="quiz" role="tabpanel" hidden>
+  <h2>Wer wird Demokratie-Profi?</h2>
+  <p class="task">10 Fragen – manche kennst du vom Arbeitsblatt, manche sind neu. Du hast zwei Joker. Schaffst du es bis ganz nach oben?</p>
+  <div class="quizgrid">
+    <div>
+      <div class="jokers"><button id="j50">50 : 50</button><button id="jpub">👥 Klassen-Joker</button></div>
+      <div id="q-box"></div>
+    </div>
+    <ol class="ladder" id="ladder"></ol>
+  </div>
+  <div class="tools"><button class="btn ghost" data-reset="quiz">Nochmal von vorne</button></div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function flash(e){e.classList.remove("wrong");void e.getBoundingClientRect();e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),450)}
+const TABS=["faelle","wahl","gewalten","quiz"];
+const done={};TABS.forEach(t=>done[t]=false);
+function updateTabs(){document.querySelectorAll("nav button").forEach(b=>{let ok=b.querySelector(".ok");const d=done[b.dataset.tab];
+  if(d&&!ok){ok=el("span","ok","✓");ok.setAttribute("aria-label","geschafft");b.append(ok)}if(!d&&ok)ok.remove()});
+  $("#badge").classList.toggle("on",TABS.every(t=>done[t]))}
+function markDone(k,v=true){done[k]=v;updateTabs()}
+function show(k){if(!TABS.includes(k))k="faelle";TABS.forEach(t=>$("#"+t).hidden=t!==k);
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k))}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.tab);try{history.replaceState(null,"","#"+b.dataset.tab)}catch(e){}}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* ---------- 1: Wo bin ich hier? ---------- */
+const CASES=[
+ ["📰","Mia schreibt in der Schülerzeitung, dass der Bürgermeister zu wenig für Radwege tut. Niemand bestraft sie dafür.","d","Meinungs- und Pressefreiheit","Man darf Politikerinnen und Politiker kritisieren – auch als Kind. Das ist sogar erwünscht, denn so merken sie, was die Menschen wollen."],
+ ["😶","Ein Lehrer erzählt in der Pause einen Witz über den Staatschef. Am nächsten Tag ist er verschwunden.","k","Verfolgung von Gegnern","In Diktaturen kann schon ein Witz gefährlich sein. Menschen werden ohne gesetzliche Grundlage verhaftet – oft erfährt die Familie nicht einmal, wo sie sind."],
+ ["🪧","Vor der Wahl hängen überall Plakate von sechs verschiedenen Parteien.","d","Freie Wahlen","Wenn man zwischen mehreren Parteien wählen kann, hat man eine echte Wahl. In Österreich treten bei der Nationalratswahl meistens mehr als zehn Parteien an."],
+ ["📺","Alle Fernsehsender zeigen den ganzen Tag nur, wie großartig der Anführer ist.","k","Zensur in den Medien","In einer Diktatur kontrolliert der Staat die Medien. In Nordkorea sind Radios und Fernseher sogar fest auf die Staatssender eingestellt."],
+ ["👨‍👩‍👧","Die Polizei durchsucht ohne Grund das Haus einer Familie. Die Familie klagt – und das Gericht gibt ihr recht.","d","Unabhängige Gerichte","Auch der Staat muss sich an Gesetze halten! Unabhängige Gerichte können sogar gegen die Polizei oder die Regierung entscheiden."],
+ ["🖼️","Jeden Morgen müssen alle Kinder vor einem riesigen Bild des Anführers ein Lied singen.","k","Personenkult","Diktatoren lassen sich wie Helden oder Götter verehren. In Nordkorea hängen in jeder Wohnung Bilder der Staatsführer – und sie müssen täglich geputzt werden."],
+ ["📣","Tausende Jugendliche demonstrieren in Wien für mehr Klimaschutz. Die Polizei regelt den Verkehr, damit ihnen nichts passiert.","d","Versammlungsfreiheit","In einer Demokratie darf man friedlich auf die Straße gehen und seine Meinung zeigen. Die Polizei schützt die Demonstration."],
+ ["🔍","Eine Journalistin findet heraus, dass ein Minister heimlich Geld genommen hat. Der Minister muss zurücktreten.","d","Pressefreiheit","Freie Medien passen auf die Mächtigen auf. Man nennt sie deshalb auch die „Wachhunde der Demokratie“."],
+ ["🌐","Wer im Internet nach Nachrichten aus anderen Ländern sucht, findet nichts. Alles ist gesperrt.","k","Kein freier Zugang zu Medien","Die meisten Menschen in Nordkorea haben gar kein Internet – nur ein kleines Netz innerhalb des Landes, das der Staat kontrolliert."],
+ ["🗳️","Auf dem Stimmzettel steht nur ein einziger Name. Fast alle stimmen „Ja“.","k","Keine echten Wahlen","Eine Wahl ohne Auswahl ist keine Wahl. Trotzdem halten viele Diktaturen solche Schein-Wahlen ab, damit es nach außen gut aussieht."],
+ ["🤝","Die Regierungspartei verliert die Wahl. Sie gratuliert den Gewinnern und gibt die Macht friedlich ab.","d","Machtwechsel durch Wahlen","Das ist eines der wichtigsten Zeichen einer Demokratie: Wer verliert, geht – ohne Gewalt. Bei der nächsten Wahl kann man es wieder versuchen."],
+ ["👑","Der Anführer beschließt ganz allein ein neues Gesetz. Das Parlament darf nur klatschen.","k","Das Parlament ist rechtlos","In einer Diktatur gibt es manchmal ein Parlament – aber es hat nichts zu sagen. Der Diktator ist niemandem gegenüber verantwortlich."]
+];
+let fOrder=[],fI=0,fPts=0;
+function initF(){fOrder=shuffle(CASES);fI=0;fPts=0;markDone("faelle",false);renderF()}
+function renderF(){const box=$("#f-box");box.innerHTML="";$("#f-bar").style.width=(fI/fOrder.length*100)+"%";
+  $("#f-pts").textContent=`⭐ ${fPts}`;
+  if(fI>=fOrder.length){$("#f-num").textContent="Fertig!";
+    box.append(el("p","qtext",`Du hast ${fPts} von ${fOrder.length} Ländern richtig erkannt.`));
+    box.append(el("p",null,fPts>=11?"Wow – dich kann man nicht täuschen! 🕵️":fPts>=8?"Sehr gut! Du erkennst Diktaturen schon richtig gut.":"Schau dir die Erklärungen noch einmal an und probier es gleich nochmal."));
+    const w=el("div","wissen");w.append(el("b",null,"Gut zu wissen: "),document.createTextNode("Von rund 190 Ländern auf der Welt ist nur ungefähr die Hälfte eine Demokratie. Dass wir in Österreich frei leben dürfen, ist also gar nicht selbstverständlich."));box.append(w);
+    markDone("faelle");return}
+  $("#f-num").textContent=`Land ${fI+1} von ${fOrder.length}`;
+  const c=fOrder[fI];const cs=el("div","case");cs.append(el("span","ico",c[0]),document.createTextNode(c[1]));box.append(cs);
+  const g=el("div","big2"),bd=el("button","bd"),bk=el("button","bk");
+  bd.append(el("span","e","🗳️"),document.createTextNode("Demokratie"));bk.append(el("span","e","🔒"),document.createTextNode("Diktatur"));g.append(bd,bk);box.append(g);
+  const fb=el("div","fb");fb.setAttribute("aria-live","polite");box.append(fb);
+  const pick=v=>{bd.disabled=bk.disabled=true;(v==="d"?bd:bk).classList.add("on");cs.classList.add(c[2]);
+    const ok=v===c[2];if(ok)fPts++;$("#f-pts").textContent=`⭐ ${fPts}`;
+    fb.append(el("b",ok?"good":"bad",ok?"Richtig! ":"Leider nicht – das ist eine "+(c[2]==="d"?"Demokratie. ":"Diktatur. ")));
+    fb.append(el("br"),el("span","tag",c[3]),el("br"),document.createTextNode(c[4]));
+    const n=el("button","btn",fI===fOrder.length-1?"Ergebnis anzeigen":"Nächstes Land ✈️");n.onclick=()=>{fI++;renderF()};const t=el("div","tools");t.append(n);fb.append(t);n.focus()};
+  bd.onclick=()=>pick("d");bk.onclick=()=>pick("k")}
+
+/* ---------- 2: Klassensprecher-Wahl ---------- */
+const CANDS=[["⚽","Lukas","Mehr Sport: jeden Freitag Fußball- oder Volleyballturnier!"],["🎵","Selin","Pausenradio mit Musikwünschen aus der Klasse."],["🌻","Jonas","Ein Schulgarten mit Hochbeeten und Sitzecke."],["🍎","Amira","Gesunde Jause und ein Wasserspender in jedem Stock."]];
+let wStep=0,wPick=null,wDemDone=false,wDikDone=false;
+function initW(){wStep=0;wPick=null;wDemDone=false;wDikDone=false;markDone("wahl",false);renderW()}
+function resBars(box,rows,cls){const R=el("div","res");const max=Math.max(...rows.map(r=>r[1]));const tot=rows.reduce((a,r)=>a+r[1],0);
+  rows.forEach(r=>{const d=el("div","r"+(cls?" "+cls:"")+(r[1]===max?" win":""));d.append(el("b",null,r[0]));const i=el("i");d.append(i);d.append(el("span","n",r[2]||r[1]));R.append(d);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=(r[1]/tot*100)+"%"))});box.append(R)}
+function renderW(){const box=$("#w-box");box.innerHTML="";
+  if(wStep===0){
+    box.append(Object.assign(el("div","mode"),{}));box.firstChild.append(el("span","chip d","🗳️ Runde 1: Demokratie-Land"));
+    box.append(el("p",null,"Vier Kinder treten an. Lies, was sie versprechen, und wähle die Person, die du am besten findest. Niemand sieht, wen du wählst!"));
+    const C=el("div","cands");let sel=null;const go=el("button","btn","Stimmzettel in die Urne werfen 🗳️");go.disabled=true;
+    CANDS.forEach((c,i)=>{const b=el("button","cand");b.append(el("span","f",c[0]),el("b",null,c[1]),el("small",null,c[2]));b.onclick=()=>{C.querySelectorAll(".cand").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;go.disabled=false};C.append(b)});
+    box.append(C);const row=el("div","urnrow");const bal=el("div","ballot","✗");const urn=el("div","urn","URNE");row.append(bal,urn);box.append(row);
+    const t=el("div","tools");t.append(go);box.append(t);
+    go.onclick=()=>{wPick=sel;go.disabled=true;C.querySelectorAll(".cand").forEach(x=>x.disabled=true);bal.classList.add("in");setTimeout(()=>{wStep=1;renderW()},1100)};
+  } else if(wStep===1){
+    box.append(el("span","chip d","🗳️ Runde 1: Demokratie-Land – Auszählung"));
+    box.append(el("p",null,"Alle 24 Kinder der Klasse haben geheim gewählt. Die Stimmen werden gezählt …"));
+    let v=[0,0,0,0];v[wPick]++;const w=[6,5,5,4];for(let k=0;k<23;k++){let r=Math.random()*20,i=0;while(r>w[i]){r-=w[i];i++}v[i]++}
+    resBars(box,CANDS.map((c,i)=>[c[0]+" "+c[1],v[i]]));
+    const max=Math.max(...v),win=v.map((x,i)=>x===max?i:-1).filter(i=>i>=0);
+    const p=el("p",null);p.style.marginTop="1rem";
+    p.textContent=win.length>1?`Gleichstand! Bei einem Gleichstand gibt es eine Stichwahl zwischen ${win.map(i=>CANDS[i][1]).join(" und ")}.`:
+      (win[0]===wPick?`${CANDS[win[0]][1]} gewinnt – deine Stimme war dabei! 🎉`:`${CANDS[win[0]][1]} gewinnt. Deine Person hat diesmal verloren – das gehört zur Demokratie dazu.`);
+    box.append(p);
+    const w2=el("div","wissen");w2.append(el("b",null,"So funktioniert's: "),document.createTextNode("Du hattest eine echte Auswahl, deine Wahl war geheim, und jede Stimme zählte gleich viel. Wer verliert, akzeptiert das Ergebnis – und kann es nächstes Jahr wieder versuchen. Genau so ist es auch bei der Nationalratswahl in Österreich."));box.append(w2);
+    wDemDone=true;const t=el("div","tools");const n=el("button","btn","Weiter zu Runde 2: Diktatur-Land 🔒");n.onclick=()=>{wStep=2;renderW()};t.append(n);box.append(t);
+  } else if(wStep===2){
+    box.append(el("span","chip k","🔒 Runde 2: Diktatur-Land"));
+    const intro=el("div","intro");intro.textContent="Im Diktatur-Land gibt es auch eine Wahl. Aber der „Große Anführer“ hat bestimmt, wer antreten darf. Ein Aufpasser steht neben der Wahlkabine …";box.append(intro);
+    const kb=el("div","kballot");kb.append(el("div","t","AMTLICHER STIMMZETTEL"),el("div","nm","👑 Der Große Anführer"),el("div",null,"(einziger Kandidat)"));box.append(kb);
+    const eyes=el("p","eyes","👮");box.append(eyes);
+    const g=el("div","big2");g.style.marginTop=".8rem";const a=el("button","bk");a.append(el("span","e","✔️"),document.createTextNode("Stimmzettel einwerfen"));
+    const b=el("button","bd");b.append(el("span","e","🚪"),document.createTextNode("In die Nein-Kabine gehen"));g.append(a,b);box.append(g);
+    const fb=el("p","fb");box.append(fb);
+    a.onclick=()=>{wStep=3;wPick="ja";renderW()};
+    b.onclick=()=>{a.disabled=b.disabled=true;eyes.textContent="👮📝 👀";fb.innerHTML="";fb.append(el("b","bad","Der Aufpasser hat genau gesehen, dass du in die Nein-Kabine gehst – und schreibt deinen Namen auf … "),document.createTextNode("Wer Nein sagen will, fällt sofort auf. Deshalb traut sich das fast niemand."));
+      const t=el("div","tools");const n=el("button","btn","Zum Wahlergebnis");n.onclick=()=>{wStep=3;wPick="nein";renderW()};t.append(n);fb.append(t)};
+  } else if(wStep===3){
+    box.append(el("span","chip k","🔒 Runde 2: Diktatur-Land – Ergebnis"));
+    box.append(el("p",null,"Das Ergebnis wird im Staatsfernsehen verkündet:"));
+    resBars(box,[["👑 Ja",999,"99,9 %"],["Nein",1,"0,1 %"]],"k");
+    const p=el("p",null,wPick==="nein"?"Obwohl du Nein gesagt hast, steht im Fernsehen: 99,9 % für den Anführer. Ob deine Stimme überhaupt gezählt wurde? Niemand kann das überprüfen.":"Der Anführer „gewinnt“ mit 99,9 %. Aber war das eine echte Wahl?");p.style.marginTop="1rem";box.append(p);
+    const w=el("div","wissen");w.append(el("b",null,"Wie in Nordkorea: "),document.createTextNode("Auch in Nordkorea wird gewählt – und die Wahlbeteiligung liegt angeblich bei fast 100 %. Auf dem Stimmzettel steht aber nur ein Name, und wer dagegen stimmt, muss mit Strafen rechnen. Solche Wahlen nennt man Schein-Wahlen."));box.append(w);
+    wDikDone=true;
+    const h=el("h3",null,"Vergleiche: Richtig oder falsch?");h.style.marginTop="1.3rem";box.append(h);
+    const RF=[["In der Demokratie konntest du zwischen mehreren Personen wählen.",true,"Genau – eine echte Auswahl ist das Wichtigste an einer Wahl."],
+      ["Im Diktatur-Land war die Wahl geheim.",false,"Der Aufpasser hat genau gesehen, was du tust. Wahlen müssen frei und geheim sein – im Diktatur-Land war beides nicht so."],
+      ["Im Diktatur-Land stand das Ergebnis schon vorher fest.",true,"Richtig. Der Anführer kann eine solche Wahl gar nicht verlieren."],
+      ["In der Demokratie muss die Person, die verliert, ins Gefängnis.",false,"Natürlich nicht! Wer verliert, darf weiter mitmachen und bei der nächsten Wahl wieder antreten."]];
+    let left=RF.length;const st=el("div","status");
+    RF.forEach(r=>{const d=el("div","rf");d.append(el("p","s",r[0]));const o=el("div","opts");const ex=el("p","ex");
+      [["richtig",true],["falsch",false]].forEach(([lab,val])=>{const b=el("button","card",lab);b.onclick=()=>{if(d.dataset.done)return;
+        if(val===r[1]){d.dataset.done=1;b.classList.add("right");ex.innerHTML="";ex.append(el("b","good","Stimmt! "),document.createTextNode(r[2]));left--;
+          if(left===0){st.textContent="Super! Du hast den Unterschied zwischen echten und Schein-Wahlen verstanden.";st.className="status good";markDone("wahl")}}
+        else{b.classList.add("nope");flash(b);ex.innerHTML="";ex.append(el("b","bad","Nochmal überlegen! "),document.createTextNode("Denk an die zwei Wahlen, die du gerade gespielt hast."))}};o.append(b)});
+      d.append(o,ex);box.append(d)});
+    box.append(st);
+    const t=el("div","tools");const n=el("button","btn ghost","Beide Wahlen nochmal spielen");n.onclick=initW;t.append(n);box.append(t);
+  }}
+
+/* ---------- 3: Gewaltenteilung ---------- */
+const SPORT=[["L","📋","Der Verband schreibt die Spielregeln auf.","Legislative"],["E","🏃","Die Mannschaften spielen nach den Regeln.","Exekutive"],["J","🧑‍⚖️","Die Schiedsrichterin pfeift, wenn jemand foult.","Judikative"]];
+let sSel=null,sLeft=0;
+function initS(){const P=$("#s-pool"),R=$("#s-roles");P.innerHTML="";R.innerHTML="";$("#s-unfair").innerHTML="";sSel=null;sLeft=3;$("#s-status").textContent="";$("#s-status").className="status";
+  shuffle(SPORT).forEach(s=>{const b=el("button","card",s[3]);b._k=s[0];b.onclick=()=>{P.querySelectorAll(".card").forEach(c=>c.classList.remove("sel"));b.classList.add("sel");sSel=b};P.append(b)});
+  SPORT.forEach(s=>{const r=el("button","role");r.append(el("span","e",s[1]),el("b",null,s[2]));r.onclick=()=>{if(r.classList.contains("filled"))return;
+    if(!sSel){$("#s-status").textContent="Tippe zuerst oben eine Gewalt an.";return}
+    if(sSel._k===s[0]){r.append(el("span","placed",sSel.textContent));r.classList.add("filled");sSel.remove();sSel=null;sLeft--;$("#s-status").textContent="Richtig!";
+      if(sLeft===0){$("#s-status").textContent="Perfekt! Im Sport wie im Staat: Wer die Regeln macht, wer spielt und wer pfeift – das sind verschiedene Personen.";$("#s-status").className="status good";unfair();checkG()}}
+    else{flash(r);$("#s-status").textContent="Das passt nicht. Wer macht Regeln, wer führt sie aus, wer urteilt?"}};R.append(r)})}
+function unfair(){const U=$("#s-unfair");const box=el("div","unfair");box.append(el("h3",null,"Und was wäre, wenn …"));
+  box.append(el("p",null,"… die Schiedsrichterin gleichzeitig in einer Mannschaft mitspielt UND die Regeln selbst schreibt?"));
+  const b=el("button","btn","Spiel starten ▶");const out=el("div");box.append(b,out);U.append(box);
+  b.onclick=()=>{b.remove();const bd=el("div","board");bd.innerHTML='<div>12<small>Team Schiri</small></div><div>:</div><div>0<small>die anderen</small></div>';out.append(bd);
+    out.append(el("p",null,"Sie gibt sich selbst Elfmeter, verbietet den anderen das Toreschießen und pfeift jedes Tor der Gegner ab. Beschweren kann man sich bei niemandem."));
+    const p=el("p",null);p.append(el("b",null,"Genau so ist es in einer Diktatur: "),document.createTextNode("Eine Person hat alle drei Gewalten. Deshalb teilt man in einer Demokratie die Macht auf – und die drei Gewalten kontrollieren sich gegenseitig."));out.append(p)}}
+const GC=[["Der Nationalrat stimmt über ein neues Gesetz ab.","L"],["Der Bundesrat vertritt die Interessen der 9 Bundesländer.","L"],["183 Abgeordnete diskutieren im Parlament in Wien.","L"],
+ ["Die Polizei kontrolliert, ob Autos zu schnell fahren.","E"],["Der Bundeskanzler leitet die Bundesregierung.","E"],["Das Bildungsministerium kümmert sich um die Schulen.","E"],
+ ["Eine Richterin entscheidet, ob ein Dieb bestraft wird.","J"],["Der Verfassungsgerichtshof prüft, ob ein Gesetz gegen die Verfassung verstößt.","J"],["Ein Gericht entscheidet einen Streit zwischen zwei Nachbarn.","J"]];
+let gSel=null,gLeft=0,gMiss=0,gCnt={};
+function initG(){const P=$("#g-pool");P.innerHTML="";["L","E","J"].forEach(k=>{$("#g-"+k).querySelectorAll(".placed").forEach(x=>x.remove());$("#p-"+k).classList.remove("on")});gSel=null;gLeft=GC.length;gMiss=0;gCnt={L:0,E:0,J:0};
+  $("#g-status").textContent="";$("#g-status").className="status";markDone("gewalten",false);
+  shuffle(GC).forEach(g=>{const b=el("button","card",g[0]);b._k=g[1];b.onclick=()=>{P.querySelectorAll(".card").forEach(c=>c.classList.remove("sel"));b.classList.add("sel");gSel=b};P.append(b)})}
+["L","E","J"].forEach(k=>$("#g-"+k).addEventListener("click",()=>{const c=$("#g-"+k);if(!gSel){$("#g-status").textContent="Tippe zuerst eine Karte an.";return}
+  if(gSel._k===k){c.append(el("span","placed",gSel.textContent));gSel.remove();gSel=null;gLeft--;gCnt[k]++;if(gCnt[k]===3)$("#p-"+k).classList.add("on");
+    if(gLeft===0){$("#g-status").textContent=`Alle drei Säulen stehen (Fehlversuche: ${gMiss})! Übrigens: Auch der Bundespräsident gehört zur Exekutive. Er ist das Staatsoberhaupt und wird alle 6 Jahre direkt vom Volk gewählt.`;$("#g-status").className="status good";checkG()}
+    else $("#g-status").textContent=gCnt[k]===3?"Diese Säule ist fertig! 🏛️":"Richtig!"}
+  else{gMiss++;flash(c);$("#g-status").textContent="Nicht ganz. Frag dich: Macht diese Person Gesetze, führt sie sie aus oder urteilt sie?"}}));
+function checkG(){if(sLeft===0&&gLeft===0)markDone("gewalten")}
+
+/* ---------- 4: Quiz ---------- */
+const QS=[
+ ["Was bedeutet das griechische Wort „Demokratie“?",["Herrschaft des Volkes","Herrschaft des Königs","Herrschaft der Götter","Herrschaft der Reichen"],"„Demos“ heißt Volk, „kratein“ heißt herrschen."],
+ ["Wo wurde die Demokratie vor rund 2500 Jahren erfunden?",["in Athen","in Rom","in Wien","in Ägypten"],"Im alten Athen! Aber Achtung: Mitbestimmen durften dort nur freie Männer – Frauen und Sklaven nicht."],
+ ["Das Wort „Diktator“ kommt aus dem alten Rom. Was war ein Diktator dort?",["Ein Mann, der in Notzeiten für 6 Monate alle Macht bekam","Ein besonders starker Gladiator","Ein Kaiser, der für immer regierte","Ein Priester im Tempel"],"Im alten Rom war die Macht des Diktators auf ein halbes Jahr begrenzt. Heutige Diktatoren wollen ihre Macht dagegen gar nicht mehr hergeben."],
+ ["Ab welchem Alter darf man in Österreich wählen?",["ab 16 Jahren","ab 14 Jahren","ab 18 Jahren","ab 21 Jahren"],"Seit 2007 darf man in Österreich schon mit 16 wählen – als erstes Land der EU bei Parlamentswahlen."],
+ ["Wie oft wird der Nationalrat normalerweise gewählt?",["alle 5 Jahre","jedes Jahr","alle 10 Jahre","nur wenn der Bundeskanzler es will"],"Alle 5 Jahre. So können die Menschen regelmäßig entscheiden, ob sie mit der Politik zufrieden sind."],
+ ["Wer beschließt in Österreich die Gesetze?",["das Parlament","der Bundespräsident","die Polizei","die Gerichte"],"Das Parlament (Nationalrat und Bundesrat) ist die Legislative – die gesetzgebende Gewalt."],
+ ["Seit wann dürfen Frauen in Österreich wählen?",["seit 1918","seit 1800","seit 1970","seit 2007"],"Seit 1918 – damals wurde Österreich eine Republik. Davor durften nur Männer wählen."],
+ ["Welche Statue steht vor dem Parlament in Wien?",["Pallas Athene, die Göttin der Weisheit","Kaiser Franz Joseph","Wolfgang Amadeus Mozart","Ein goldener Löwe"],"Pallas Athene ist eine griechische Göttin – eine Erinnerung daran, dass die Demokratie im alten Griechenland erfunden wurde."],
+ ["Was kontrolliert der Verfassungsgerichtshof?",["ob Gesetze mit der Verfassung übereinstimmen","ob alle ihre Hausübung machen","ob die Züge pünktlich sind","ob die Menschen ihre Steuern zahlen"],"Er ist wie ein Schiedsrichter für das Parlament: Verstößt ein Gesetz gegen die Verfassung, kann er es aufheben."],
+ ["Wahlen in Österreich sind „geheim“. Was bedeutet das?",["Niemand darf erfahren, wen du gewählt hast.","Der Wahltag wird geheim gehalten.","Nur wenige Menschen wissen von der Wahl.","Das Ergebnis wird nie verraten."],"Darum gibt es Wahlkabinen. So kann dich niemand unter Druck setzen – ganz anders als im Diktatur-Land."]
+];
+const LEVELS=["Wahlhelfer:in","Schulsprecher:in","Gemeinderat","Bürgermeister:in","Landtag","Bundesrat","Nationalrat","Ministerin/Minister","Verfassungsrichter:in","Demokratie-Profi 🏅"];
+let qI=0,qOk=0,used50=false,usedPub=false,qOrder=[];
+function initQ(){qOrder=QS.map(q=>({t:q[0],a:shuffle(q[1].map((x,i)=>({x,ok:i===0}))),e:q[2]}));qI=0;qOk=0;used50=usedPub=false;$("#j50").disabled=false;$("#jpub").disabled=false;markDone("quiz",false);renderQ()}
+function renderLadder(){const L=$("#ladder");L.innerHTML="";LEVELS.forEach((lv,i)=>{const li=el("li",i===qI?"cur":i<qI?(qOrder[i].res?"ok":"miss"):"");li.append(el("span",null,(i+1)+"."),el("span",null,lv));L.append(li)})}
+function renderQ(){const box=$("#q-box");box.innerHTML="";renderLadder();
+  if(qI>=qOrder.length){$("#j50").disabled=$("#jpub").disabled=true;
+    box.append(el("p","qtext",`${qOk} von ${qOrder.length} Fragen richtig!`));
+    box.append(el("p",null,qOk===10?"Unglaublich – du bist offiziell Demokratie-Profi! 🏅":qOk>=7?"Sehr stark! Fast schon Profi-Niveau.":"Gut gemacht! Mit „Nochmal von vorne“ kannst du dich noch verbessern."));
+    markDone("quiz");return}
+  const q=qOrder[qI];box.append(el("p","task",`Frage ${qI+1} von ${qOrder.length}`),el("p","qtext",q.t));
+  const A=el("div","answers"),fb=el("div","qfb");fb.setAttribute("aria-live","polite");let solved=false;
+  q.a.forEach((a,i)=>{const b=el("button");b.append(el("span","l","ABCD"[i]+":"),document.createTextNode(a.x));b._ok=a.ok;
+    b.onclick=()=>{if(solved)return;solved=true;A.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x._ok)x.classList.add("right")});
+      q.res=a.ok;if(a.ok)qOk++;else{b.classList.add("bad");flash(b)}
+      fb.innerHTML="";fb.append(el("b",a.ok?"good":"bad",a.ok?"Richtig! ":"Leider falsch. "),document.createTextNode(q.e));
+      const n=el("button","btn",qI===qOrder.length-1?"Ergebnis anzeigen":"Nächste Frage");n.onclick=()=>{qI++;renderQ()};const t=el("div","tools");t.append(n);fb.append(t);n.focus()};A.append(b)});
+  box.append(A,fb);
+  $("#j50").onclick=()=>{if(used50||solved)return;used50=true;$("#j50").disabled=true;shuffle([...A.querySelectorAll("button")].filter(b=>!b._ok)).slice(0,2).forEach(b=>b.classList.add("gone"))};
+  $("#jpub").onclick=()=>{if(usedPub||solved)return;usedPub=true;$("#jpub").disabled=true;const bs=[...A.querySelectorAll("button")].filter(b=>!b.classList.contains("gone"));
+    let rest=100;const vals=bs.map(b=>b._ok?0:Math.floor(Math.random()*15));rest-=vals.reduce((a,b)=>a+b,0);bs.forEach((b,i)=>{const v=b._ok?rest:vals[i];const s=el("span","pub");s.style.width="0";b.append(s);b.title=v+" %";
+      const lab=el("small",null," ("+v+" %)");lab.style.color="var(--muted)";b.append(lab);requestAnimationFrame(()=>requestAnimationFrame(()=>s.style.width=v+"%"))})};
+}
+document.querySelectorAll("[data-reset]").forEach(b=>b.addEventListener("click",()=>({faelle:initF,gewalten:()=>{initS();initG()},quiz:initQ})[b.dataset.reset]()));
+initF();initW();initS();initG();initQ();show(location.hash.slice(1));
+</script>
+</body>
+</html>
