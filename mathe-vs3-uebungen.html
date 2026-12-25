@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathe-Übungen 3. Klasse</title>
+<link rel="stylesheet" href="mathe4-quiz.css">
+<style>
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.1rem}
+nav a{padding:.55rem .95rem;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);text-decoration:none;font-weight:700}
+nav a[aria-current]{background:var(--teal);color:var(--on-teal)}
+nav a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+body{font-size:1.25rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p>Mathematik, 3. Klasse Volksschule</p>
+  <h1>Mathe-Übungen</h1>
+  <p>Such dir ein Thema aus. Die Aufgaben sind jedes Mal neu. Sammle Sterne und Flammen!</p>
+  <svg class="routeline" viewBox="0 0 800 34" preserveAspectRatio="none" aria-hidden="true"><path d="M10 24 C 150 4, 260 32, 400 16 S 650 6, 790 20"/><circle cx="10" cy="24" r="5"/><circle cx="790" cy="20" r="5"/></svg>
+</header>
+<nav id="nav" aria-label="Themen"></nav>
+<main id="app" class="panel"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="mathe-vs3-quiz.js"></script>
+<script>
+for(const k in TOPICS){const a=document.createElement("a");a.href="?t="+k;a.textContent=TOPICS[k][0];if(k===T)a.setAttribute("aria-current","page");document.getElementById("nav").append(a)}
+document.title="Mathe 3. Klasse: "+TOPICS[T][0];
+</script>
+<script src="mathe4-quiz-engine.js"></script>
+</body>
+</html>
